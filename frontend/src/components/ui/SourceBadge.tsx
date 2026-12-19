@@ -1,0 +1,1 @@
+export function SourceBadge({kind}:{kind:string}){return <span className="badge">{({SYNTHETIC:'Synthetic demo',OFFICIAL_REPORT:'Official report',FORECAST:'Open-Meteo forecast'} as Record<string,string>)[kind]||kind||'Unknown'}</span>}

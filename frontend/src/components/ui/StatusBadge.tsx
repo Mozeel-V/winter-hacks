@@ -1,0 +1,1 @@
+export function StatusBadge({value}:{value:string}){return <span className={'badge '+(['OPEN','VERIFIED','AVAILABLE','ARRIVED','ACTIVE'].includes(value)?'good':['PAUSED','CLOSED','CANCELLED','WITHDRAWN'].includes(value)?'warn':'')}>{value?.replaceAll('_',' ')}</span>}

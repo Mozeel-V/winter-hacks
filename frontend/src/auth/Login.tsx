@@ -1,0 +1,1 @@
+import {useAuth} from './AuthProvider';export function Login(){const {login}=useAuth();return <section className="card"><h1>Sign in</h1><button onClick={login}>Continue with Cognito</button></section>}

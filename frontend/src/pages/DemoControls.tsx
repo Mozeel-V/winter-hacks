@@ -1,0 +1,1 @@
+export function DemoControls(){return <><h1>Demo guide</h1><section className="card"><p>Run the planner, compare the baseline, approve, pause an intake, inspect mission attention, cancel before pickup and replan. Use separate Cognito accounts for volunteer and operator actions. Reset requires a new isolated stack or operator-reviewed cleanup. No public reset.</p></section></>}
