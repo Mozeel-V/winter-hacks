@@ -1,0 +1,6 @@
+{
+  "extraPaths": [
+    "backend"
+  ],
+  "reportMissingImports": "none"
+}
