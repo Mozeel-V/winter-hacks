@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 import pytest
 
 from aashray.errors import AppError
-from aashray.ingestion.weather import FIELDS, parse as parse_weather
+from aashray.ingestion.weather import FIELDS, POINTS, parse as parse_weather
 from aashray.services.weather import cold_factor
 
 
@@ -104,3 +104,12 @@ def test_cold_factor_unknown_when_stale_or_missing():
 
 def accepted_time():
     return datetime(2026, 12, 19, 12, 0, tzinfo=timezone.utc)
+
+
+def test_weather_points_cover_major_delhi_areas():
+    assert len(POINTS) == 9
+    assert len({point[0] for point in POINTS}) == 9
+    for name, lat, lon in POINTS:
+        assert name
+        assert 28.2 <= lat <= 29.1
+        assert 76.7 <= lon <= 77.7

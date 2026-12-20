@@ -8,14 +8,7 @@ import {SourceBadge} from '../components/ui/SourceBadge';
 import {Icon} from '../components/ui/Icon';
 import {describeWeather, formatISTTime, type ForecastHour} from '../lib/weather';
 import {formatDateTime} from '../lib/time';
-
-function tempColor(value: number | null | undefined) {
-  if (value === null || value === undefined) return '#DCD1C1';
-  if (value <= 8) return '#7A95A0';
-  if (value <= 12) return '#A4B39A';
-  if (value <= 16) return '#E7B66B';
-  return '#D39662';
-}
+import {WeatherMap, type WeatherMapPoint} from '../components/map/WeatherMap';
 
 export function WeatherPage() {
   const weatherQuery = useData('/weather');
@@ -48,14 +41,19 @@ export function WeatherPage() {
     .join(' ');
   const areaPoints = points ? `16,${chartHeight - 12} ${points} ${chartWidth - 16},${chartHeight - 12}` : '';
 
-  const locationPoints = locations.map((loc, index) => {
-    const lat = Number(loc.lat ?? 28.63);
-    const lon = Number(loc.lon ?? 77.22);
-    const x = 150 + (lon - 77.19) * 3600 + index * 2;
-    const y = 185 - (lat - 28.56) * 1350;
-    const atSelected = (loc.hours || []).find((hour: ForecastHour) => hour.validAt === selected?.validAt);
-    const value = atSelected?.apparentC ?? null;
-    return {loc, x, y, value};
+  const weatherPoints: WeatherMapPoint[] = locations.map(loc => {
+    const atSelected = (loc.hours || []).find(
+      (hour: ForecastHour) => hour.validAt === selected?.validAt,
+    );
+    return {
+      id: String(loc.id),
+      lat: Number(loc.lat ?? 28.63),
+      lon: Number(loc.lon ?? 77.22),
+      apparentC:
+        atSelected?.apparentC === null || atSelected?.apparentC === undefined
+          ? null
+          : Number(atSelected.apparentC),
+    };
   });
 
   return (
@@ -93,34 +91,7 @@ export function WeatherPage() {
               {selected ? `${formatISTTime(selected.validAt)} · apparent temperature across forecast points` : 'Select an hour to inspect the map.'}
             </p>
           </div>
-          <svg viewBox="0 0 680 360" role="img" aria-label="Forecast locations across Delhi with apparent temperatures">
-            <defs>
-              <pattern id="weather-grain" width="26" height="26" patternUnits="userSpaceOnUse">
-                <path d="M26 0H0V26" fill="none" stroke="rgba(40,61,52,0.06)" />
-              </pattern>
-            </defs>
-            <rect width="680" height="360" fill="#F0E6D7" />
-            <rect width="680" height="360" fill="url(#weather-grain)" />
-            <path d="M20 90C140 58 236 102 352 76S548 40 670 88" fill="none" stroke="rgba(164,179,154,0.55)" strokeWidth="38" strokeLinecap="round" />
-            <path d="M90 0C160 100 236 154 298 240S346 328 338 380" fill="none" stroke="rgba(137,160,165,0.28)" strokeWidth="28" strokeLinecap="round" />
-            <path d="M-20 300C150 264 270 300 410 274S590 250 720 270" fill="none" stroke="rgba(168,77,45,0.12)" strokeWidth="2" />
-            <ellipse cx="210" cy="220" rx="112" ry="72" fill="rgba(164,179,154,0.2)" />
-            <ellipse cx="490" cy="160" rx="100" ry="64" fill="rgba(231,182,107,0.16)" />
-            <text x="24" y="34" fill="#6D7871" fontSize="11" fontWeight="600">N ↑</text>
-            {locationPoints.map(({loc, x, y, value}) => (
-              <g key={String(loc.id)}>
-                <circle cx={x} cy={y} r="44" fill={tempColor(value)} opacity="0.34" />
-                <circle cx={x} cy={y} r="24" fill={tempColor(value)} />
-                <circle cx={x} cy={y} r="24" fill="none" stroke="#FFFDF9" strokeWidth="3" />
-                <text x={x} y={y + 5} textAnchor="middle" fill="#FFFDF9" fontSize="13" fontWeight="700">
-                  {value === null || value === undefined ? '—' : `${Math.round(value)}°`}
-                </text>
-                <text x={x} y={y + 58} textAnchor="middle" fill="#283D34" fontSize="12" fontWeight="700">
-                  {String(loc.id)}
-                </text>
-              </g>
-            ))}
-          </svg>
+          <WeatherMap points={weatherPoints} />
           <div style={{padding: '0.75rem 1.25rem 1rem'}} className="weather-source-line">
             <span>Shaded circles show apparent temperature at each published forecast point.</span>
             {weather && <span>Snapshot {formatDateTime(weather.retrievedAt, 'unknown')}</span>}
