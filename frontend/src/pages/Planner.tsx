@@ -38,7 +38,7 @@ export function Planner() {
     <div className="page-shell">
       <div className="section-head">
         <div>
-          <span className="eyebrow">Optimisation · compare and approve</span>
+          <span className="eyebrow">Optimization · compare and approve</span>
           <h1>Compare a careful plan with the nearest-shelter baseline.</h1>
           <p>
             Both algorithms use the same verified requests, confirmed intake windows, volunteer shifts and
@@ -57,7 +57,7 @@ export function Planner() {
               <span className="eyebrow no-rule">Verified requests</span>
               <h2 style={{marginBottom: '0.2rem'}}>Choose groups to include.</h2>
               <p className="form-note">
-                Leave all unchecked to optimise every verified group. Up to 12 verified groups can enter a plan.
+                Leave all unchecked to optimize every verified group. Up to 12 verified groups can enter a plan.
               </p>
             </div>
             {verifiedRequests.length > 0 && (
@@ -130,8 +130,8 @@ export function Planner() {
               {requestWrite.isPending
                 ? 'Comparing routes…'
                 : chosen.length
-                  ? `Optimise ${chosen.length} selected`
-                  : 'Optimise all verified'}
+                  ? `Optimize ${chosen.length} selected`
+                  : 'Optimize all verified'}
             </button>
             <span className="muted" style={{fontSize: '0.76rem'}}>
               Planning compares estimated travel and cold-load values across identical inputs.
@@ -166,7 +166,7 @@ export function Planner() {
             </li>
           </ul>
           <p className="notice" style={{marginTop: '1rem', marginBottom: 0}}>
-            A group is never split. Existing reserved shifts and active missions stay fixed. The optimiser stops
+            A group is never split. Existing reserved shifts and active missions stay fixed. The optimizer stops
             after a bounded time budget and labels the retained candidate set honestly.
           </p>
         </aside>
@@ -177,6 +177,7 @@ export function Planner() {
           <div className="workspace-grid">
             <RouteScene
               assignments={(plan.baselineAssignments || []) as Row[]}
+              companionAssignments={(plan.assignments || []) as Row[]}
               requests={allRequests}
               shelters={shelters}
               volunteers={allVolunteers}
@@ -185,11 +186,12 @@ export function Planner() {
             />
             <RouteScene
               assignments={plan.assignments || []}
+              companionAssignments={(plan.baselineAssignments || []) as Row[]}
               requests={allRequests}
               shelters={shelters}
               volunteers={allVolunteers}
               title="After"
-              subtitle="Aashray optimised routes"
+              subtitle="Aashray optimized routes"
             />
           </div>
 

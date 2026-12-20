@@ -14,13 +14,13 @@ def handler(event, context):
             data["items"]
         ) < 0.7 * len(before["items"]):
             raise ValueError("Unexpected report row loss")
-        # Keep reviewed, address-matched overlays and explicitly synthetic pilot shelters.
+        # Keep validated, address-matched overlays and explicitly synthetic pilot shelters.
         from .enrichment import merge
 
         overlay = {
             s["shelterId"]: {**s, "reviewed": True}
             for s in before["items"]
-            if s.get("coordinates", {}).get("quality") == "REVIEWED"
+            if s.get("coordinates", {}).get("quality") in {"REVIEWED", "APPROXIMATE"}
             and s.get("sourceKind") == "OFFICIAL_REPORT"
         }
         merge(data, overlay)

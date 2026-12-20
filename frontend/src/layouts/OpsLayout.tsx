@@ -8,7 +8,7 @@ const navItems: Array<[string, string, IconName]> = [
   ['requests', 'Requests', 'heart'],
   ['intakes', 'Intake windows', 'shelter'],
   ['shifts', 'Volunteer shifts', 'calendar'],
-  ['planner', 'Optimisation', 'route'],
+  ['planner', 'Optimization', 'route'],
   ['missions', 'Missions', 'compass'],
   ['audit', 'Audit trail', 'layers'],
   ['guide', 'Walkthrough', 'info'],

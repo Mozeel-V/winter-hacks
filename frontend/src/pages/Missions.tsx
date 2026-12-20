@@ -266,7 +266,7 @@ export function Missions() {
       ) : (
         <EmptyState
           title="No missions yet."
-          message="Approve a plan in Optimisation to start the first mission and see the board come alive."
+          message="Approve a plan in Optimization to start the first mission and see the board come alive."
         />
       )}
     </div>

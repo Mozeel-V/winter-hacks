@@ -1565,13 +1565,6 @@ label.check input,
   background: var(--white);
 }
 
-.listing-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 0.8rem;
-}
-
 .listing-card h3 {
   font-size: 1.15rem;
   line-height: 1.2;
@@ -1701,9 +1694,25 @@ label.check input,
   background: var(--paper-deep);
 }
 
+.map-advisory-note {
+  margin: 0.65rem 0.2rem 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
 .map-wrap .maplibregl-map {
   position: absolute;
   inset: 0;
+}
+
+.map-wrap .maplibregl-ctrl-group {
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(40, 61, 52, 0.16);
+}
+
+.map-wrap .maplibregl-ctrl-attrib {
+  font-family: var(--font-body);
 }
 
 .map-schematic {
@@ -1711,6 +1720,102 @@ label.check input,
   width: 100%;
   height: 100%;
   min-height: inherit;
+}
+
+.raster-map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--paper-deep);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.raster-map:active {
+  cursor: grabbing;
+}
+
+.raster-map-tile {
+  position: absolute;
+  width: 256px;
+  height: 256px;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.raster-map-marker {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 3px solid #fffdf9;
+  border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(40, 61, 52, 0.25);
+  cursor: pointer;
+  z-index: 2;
+}
+
+.raster-map-marker.selected {
+  border-color: #e7b66b;
+}
+
+.raster-map-controls {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.raster-map-zoom {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(251, 248, 241, 0.96);
+  box-shadow: 0 6px 18px rgba(40, 61, 52, 0.16);
+}
+
+.raster-map-zoom button {
+  width: 32px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--forest);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.raster-map-zoom button + button {
+  border-top: 1px solid var(--line);
+}
+
+.raster-map-zoom button:hover {
+  background: var(--paper-deep);
+}
+
+.raster-map-attribution {
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(251, 248, 241, 0.92);
+  color: var(--muted);
+  font-size: 0.6rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.raster-map-attribution:hover {
+  color: var(--forest);
 }
 
 .map-schematic text {
@@ -2548,12 +2653,40 @@ label.check input,
   background: var(--paper);
 }
 
-.route-scene svg {
+.route-map-wrap {
+  height: 340px;
+  min-height: 340px;
+}
+
+.route-scene .route-map-svg {
   display: block;
   width: 100%;
-  height: auto;
-  min-height: 280px;
+  height: 100%;
   background: var(--paper-deep);
+}
+
+.route-scene .route-map-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.route-empty-label {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.84rem;
+  pointer-events: none;
 }
 
 .route-line {
@@ -2788,10 +2921,63 @@ label.check input,
   min-height: 430px;
 }
 
-.weather-atlas svg {
+.weather-atlas .weather-map-svg {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+}
+
+.weather-map-wrap {
+  height: 420px;
+  min-height: 420px;
+}
+
+.weather-pin {
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+}
+
+.weather-pin-bubble {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #fffdf9;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fffdf9;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(40, 61, 52, 0.22);
+}
+
+.weather-pin-label {
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.1rem 0.32rem;
+  border-radius: 999px;
+  background: rgba(251, 248, 241, 0.94);
+  color: var(--forest);
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(40, 61, 52, 0.12);
+}
+
+.weather-pin-label.above {
+  top: auto;
+  bottom: 44px;
+}
+
+.weather-raster-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
 }
 
 .weather-panel {
@@ -3140,6 +3326,11 @@ label.check input,
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .weather-map-wrap {
+    height: 340px;
+    min-height: 340px;
+  }
+
   .brief-hero {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -3290,6 +3481,11 @@ label.check input,
 
   .ops-centre {
     min-height: 620px;
+  }
+
+  .ops-centre .maplibregl-ctrl-bottom-right,
+  .ops-centre .raster-map-controls {
+    bottom: calc(30vh + 1rem);
   }
 
   .ops-float-right {

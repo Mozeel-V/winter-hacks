@@ -39,12 +39,12 @@ export function Dashboard() {
   const availableShifts = slots.filter(slot => slot.state === 'AVAILABLE');
   const activeMissions = missions.filter(mission => !['ARRIVED', 'CANCELLED'].includes(mission.state));
   const attentionMissions = activeMissions.filter(mission => mission.attentionReason);
-  const reviewedShelters = ((catalog.data?.items || []) as Shelter[]).filter(
-    shelter => shelter.status === 'ACTIVE' && shelter.coordinates?.quality === 'REVIEWED',
+  const mappedShelters = ((catalog.data?.items || []) as Shelter[]).filter(
+    shelter => shelter.sourceKind === 'OFFICIAL_REPORT' && shelter.coordinates,
   );
   const pins = [
     ...((catalog.data?.items || []) as Shelter[]).flatMap(shelter =>
-      shelter.coordinates
+      shelter.sourceKind === 'OFFICIAL_REPORT' && shelter.coordinates
         ? [
             {
               ...shelter.coordinates,
@@ -119,7 +119,7 @@ export function Dashboard() {
       icon: 'route',
       title: verified.length
         ? 'Compare options before approving tonight’s plan'
-        : 'No verified groups are waiting for optimisation',
+        : 'No verified groups are waiting for optimization',
       detail: verified.length
         ? `${verified.length} verified ${verified.length === 1 ? 'group' : 'groups'} can be compared against a greedy baseline on identical inputs.`
         : 'Verify a report first, then run the planner to compare assignment routes and unmet demand.',
@@ -142,8 +142,8 @@ export function Dashboard() {
         </div>
         <div className="brief-hero-meta">
           <div className="brief-date">
-            {reviewedShelters.length} reviewed {reviewedShelters.length === 1 ? 'shelter' : 'shelters'} ready for
-            confirmed intake
+            {mappedShelters.length} official {mappedShelters.length === 1 ? 'shelter' : 'shelters'} mapped across
+            Delhi
           </div>
           <div className="brief-meta-line">Workspace epoch {String(data?.epoch ?? '—')}</div>
           <div className="actions">

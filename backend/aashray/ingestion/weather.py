@@ -16,9 +16,15 @@ FIELDS = {
     "weather_code": "weatherCode",
 }
 POINTS = [
-    ("Delhi central", 28.63, 77.22),
-    ("Delhi north", 28.72, 77.19),
-    ("Delhi south", 28.53, 77.22),
+    ("Rohini", 28.74322, 77.06778),
+    ("Kashmere Gate", 28.66557, 77.22882),
+    ("Karol Bagh", 28.653, 77.18902),
+    ("India Gate", 28.61293, 77.22949),
+    ("Laxmi Nagar", 28.6306, 77.27752),
+    ("Hauz Khas", 28.5536, 77.19481),
+    ("Janakpuri", 28.6216, 77.09458),
+    ("Delhi Cantonment", 28.6, 77.13333),
+    ("IGI Airport", 28.5562, 77.0999),
 ]
 
 

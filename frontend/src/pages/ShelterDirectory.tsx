@@ -6,7 +6,6 @@ import {ErrorState} from '../components/ui/ErrorState';
 import {EmptyState} from '../components/ui/EmptyState';
 import {LoadingState} from '../components/ui/LoadingState';
 import {Icon} from '../components/ui/Icon';
-import {SourceBadge} from '../components/ui/SourceBadge';
 import type {Shelter} from '../api/contracts';
 import {formatDate, formatDateTime} from '../lib/time';
 
@@ -14,31 +13,32 @@ type CatalogResponse = {
   items: Shelter[];
   retrievedAt?: string;
   sourceUpdatedAt?: string;
-  sourceKind?: string;
 };
 
-const sourceOptions: Array<[string, string]> = [
-  ['ALL', 'All sources'],
-  ['OFFICIAL_REPORT', 'Official report'],
-  ['SYNTHETIC', 'Synthetic pilot'],
-];
+function distinctAddress(name: string, address?: string) {
+  const normalize = (value?: string) => (value || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  return address && normalize(address) !== normalize(name) ? address : null;
+}
 
 export function ShelterDirectory() {
   const [q, setQ] = useState('');
-  const [source, setSource] = useState('ALL');
   const [selectedId, setSelectedId] = useState('');
   const data = useData<CatalogResponse>('/catalog/shelters?limit=500');
 
   const rows = useMemo(() => {
     const query = q.trim().toLowerCase();
     return (data.data?.items || []).filter(shelter => {
-      const matchesSource = source === 'ALL' || shelter.sourceKind === source;
+      if (shelter.sourceKind !== 'OFFICIAL_REPORT') return false;
       const haystack = `${shelter.name} ${shelter.address} ${shelter.type || ''} ${shelter.nsCode || ''}`.toLowerCase();
-      return matchesSource && (!query || haystack.includes(query));
+      return !query || haystack.includes(query);
     });
-  }, [data.data, q, source]);
+  }, [data.data, q]);
 
   const selected = rows.find(row => row.shelterId === selectedId) || rows[0] || null;
+  const selectedTitle = selected ? (selected.nsCode ? `NS ${selected.nsCode}` : selected.name) : '';
+  const selectedAddress = selected
+    ? distinctAddress(selectedTitle, selected.address || selected.name)
+    : null;
   const pins = rows
     .filter(shelter => shelter.coordinates)
     .map(shelter => ({
@@ -46,7 +46,7 @@ export function ShelterDirectory() {
       id: shelter.shelterId,
       name: shelter.name,
       kind: 'Shelter',
-      detail: `${shelter.sourceKind === 'OFFICIAL_REPORT' ? 'Official historical report' : 'Synthetic pilot shelter'} · ${shelter.status}`,
+      detail: `Official historical report · ${shelter.status}`,
       status: shelter.status,
     }));
 
@@ -57,8 +57,8 @@ export function ShelterDirectory() {
           <span className="eyebrow">Shelter discovery · Delhi</span>
           <h1>Find a place that fits tonight.</h1>
           <p>
-            Browse official historical shelter reports alongside synthetic pilot records. Open a card to locate it
-            on the map, check reported capacity and understand what is known.
+            Browse official historical shelter reports. Open a card to locate it on the map, check reported capacity
+            and understand what is known.
           </p>
         </div>
         <div className="discovery-tools">
@@ -73,20 +73,6 @@ export function ShelterDirectory() {
           </div>
         </div>
       </header>
-
-      <div className="filter-row" role="group" aria-label="Filter shelters by source">
-        {sourceOptions.map(([value, label]) => (
-          <button
-            key={value}
-            type="button"
-            className={`filter-chip ${source === value ? 'active' : ''}`}
-            aria-pressed={source === value}
-            onClick={() => setSource(value)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
 
       <ErrorState error={data.error} />
 
@@ -119,17 +105,10 @@ export function ShelterDirectory() {
             ) : (
               <EmptyState
                 title="No shelters match that search."
-                message="Try a shorter name, clear the search field or switch the source filter back to all sources."
+                message="Try a shorter name or clear the search field."
                 action={
-                  <button
-                    type="button"
-                    className="btn"
-                    onClick={() => {
-                      setQ('');
-                      setSource('ALL');
-                    }}
-                  >
-                    Clear filters
+                  <button type="button" className="btn" onClick={() => setQ('')}>
+                    Clear search
                   </button>
                 }
               />
@@ -144,29 +123,30 @@ export function ShelterDirectory() {
                 if (pin.id) setSelectedId(pin.id);
               }}
               title="Shelter map"
-              subtitle="Illustrative coordinate view of mapped shelters"
+              subtitle="Mapped shelter locations across Delhi"
               showList
             />
+            <p className="map-advisory-note">
+              Historical occupancy is advisory only. Operational planning uses a separately confirmed intake
+              window.
+            </p>
             {selected && (
               <section className="paper-panel" style={{padding: '1rem'}}>
                 <div className="row between top">
                   <div>
                     <span className="eyebrow no-rule">Selected shelter</span>
-                    <h3 style={{marginBottom: '0.25rem'}}>{selected.name}</h3>
+                    <h3 style={{marginBottom: '0.25rem'}}>{selectedTitle}</h3>
                   </div>
-                  <SourceBadge kind={selected.sourceKind} />
                 </div>
-                <p style={{fontSize: '0.8rem', marginBottom: '0.55rem'}}>{selected.address}</p>
+                {selectedAddress && (
+                  <p style={{fontSize: '0.8rem', marginBottom: '0.55rem'}}>{selectedAddress}</p>
+                )}
                 <div className="row wrap">
                   <span className="tag">Reported capacity {selected.capacity ?? 'unknown'}</span>
                   <span className="tag sage">
                     Latest night {selected.latestNightOccupancy ?? 'unknown'}
                   </span>
                 </div>
-                <p className="notice" style={{margin: '0.7rem 0 0'}}>
-                  Historical occupancy stays advisory; operational planning uses a separately confirmed intake
-                  window.
-                </p>
               </section>
             )}
           </aside>

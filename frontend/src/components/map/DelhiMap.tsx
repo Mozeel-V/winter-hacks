@@ -3,6 +3,7 @@ import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {useAuth} from '../../auth/AuthProvider';
 import type {Point} from '../../api/contracts';
+import {RasterMap} from './RasterMap';
 
 export type Pin = Point & {
   name: string;
@@ -19,6 +20,7 @@ const colors: Record<string, string> = {
 };
 
 const kindOrder = ['Shelter', 'Request', 'Volunteer'];
+const FOCUS_ZOOM = 13;
 
 function pinKey(pin: Pin) {
   return pin.id || `${pin.kind}:${pin.name}`;
@@ -43,27 +45,79 @@ export function DelhiMap({
 }) {
   const {api} = useAuth();
   const mapEl = useRef<HTMLDivElement>(null);
-  const [failed, setFailed] = useState(false);
+  const mapRef = useRef<maplibregl.Map | null>(null);
+  const markers = useRef<maplibregl.Marker[]>([]);
+  const onSelectRef = useRef(onSelect);
+  onSelectRef.current = onSelect;
+  const [vectorFailed, setVectorFailed] = useState(false);
+  const [rasterFailed, setRasterFailed] = useState(false);
   const [layers, setLayers] = useState<string[]>(kindOrder);
   const style = api.cfg.mapStyleUrl;
+  const rasterTileUrl = api.cfg.rasterTileUrl;
+  const webgl = useMemo(() => {
+    try {
+      const canvas = document.createElement('canvas');
+      return Boolean(
+        canvas.getContext('webgl2') || canvas.getContext('webgl'),
+      );
+    } catch {
+      return false;
+    }
+  }, []);
+  const vectorMap = Boolean(style && webgl && !vectorFailed);
+  const rasterMap = !vectorMap && Boolean(rasterTileUrl) && !rasterFailed;
+  const hasBasemap = vectorMap || rasterMap;
   const visible = useMemo(
     () => pins.filter(pin => layers.includes(pin.kind)),
     [pins, layers],
   );
+  const focusPin = useMemo(() => {
+    if (!selectedName) return null;
+    const pin = visible.find(item => item.name === selectedName);
+    return pin ? {lat: pin.lat, lon: pin.lon} : null;
+  }, [visible, selectedName]);
+  const focusLat = focusPin?.lat;
+  const focusLon = focusPin?.lon;
+  const focusRef = useRef<{lat: number; lon: number} | null>(focusPin);
+  focusRef.current = focusPin;
 
   useEffect(() => {
-    if (!style || failed || !mapEl.current) return;
-    const map = new maplibregl.Map({
-      container: mapEl.current,
-      style,
-      center: [77.22, 28.63],
-      zoom: 10.6,
-      attributionControl: false,
-    });
-    map.on('error', () => setFailed(true));
-    map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'bottom-right');
-    map.addControl(new maplibregl.AttributionControl({compact: true}), 'bottom-left');
-    for (const pin of visible) {
+    if (!style || !webgl || vectorFailed || !mapEl.current) return;
+    let map: maplibregl.Map | null = null;
+    try {
+      const initialFocus = focusRef.current;
+      map = new maplibregl.Map({
+        container: mapEl.current,
+        style,
+        center: initialFocus ? [initialFocus.lon, initialFocus.lat] : [77.22, 28.63],
+        zoom: initialFocus ? FOCUS_ZOOM : 10.6,
+        attributionControl: false,
+      });
+      map.on('error', () => setVectorFailed(true));
+      map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'bottom-right');
+      map.addControl(new maplibregl.AttributionControl({compact: true}), 'bottom-right');
+      mapRef.current = map;
+    } catch (error) {
+      console.warn('Vector basemap unavailable; trying raster fallback.', error);
+      map?.remove();
+      map = null;
+      mapRef.current = null;
+      setVectorFailed(true);
+    }
+    return () => {
+      for (const marker of markers.current) marker.remove();
+      markers.current = [];
+      mapRef.current = null;
+      map?.remove();
+      map = null;
+    };
+  }, [style, webgl, vectorFailed]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !vectorMap) return;
+    for (const marker of markers.current) marker.remove();
+    markers.current = visible.map(pin => {
       const markerEl = document.createElement('button');
       markerEl.type = 'button';
       markerEl.title = pin.name;
@@ -79,13 +133,18 @@ export function DelhiMap({
         cursor: 'pointer',
         padding: '0',
       });
-      markerEl.addEventListener('click', () => onSelect?.(pin));
-      new maplibregl.Marker({element: markerEl, anchor: 'center'})
+      markerEl.addEventListener('click', () => onSelectRef.current?.(pin));
+      return new maplibregl.Marker({element: markerEl, anchor: 'center'})
         .setLngLat([pin.lon, pin.lat])
         .addTo(map);
-    }
-    return () => map.remove();
-  }, [style, failed, visible, selectedName, onSelect]);
+    });
+  }, [style, webgl, vectorMap, visible, selectedName]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !vectorMap || focusLat === undefined || focusLon === undefined) return;
+    map.jumpTo({center: [focusLon, focusLat], zoom: Math.max(map.getZoom(), FOCUS_ZOOM)});
+  }, [focusLat, focusLon, vectorMap]);
 
   const bounds = useMemo(() => {
     if (!visible.length) return {lat: 28.63, lon: 77.22, latSpan: 0.06, lonSpan: 0.08};
@@ -142,8 +201,16 @@ export function DelhiMap({
       </div>
 
       <div className="map-wrap">
-        {style && !failed ? (
+        {vectorMap ? (
           <div ref={mapEl} />
+        ) : rasterMap && rasterTileUrl ? (
+          <RasterMap
+            pins={visible}
+            selectedName={selectedName}
+            onSelect={selectPin}
+            tileUrl={rasterTileUrl}
+            onError={() => setRasterFailed(true)}
+          />
         ) : (
           <svg
             className="map-schematic"
@@ -239,7 +306,8 @@ export function DelhiMap({
           </svg>
         )}
         <span className="map-caption">
-          {visible.length} visible {visible.length === 1 ? 'place' : 'places'} · coordinate view
+          {visible.length} mapped {visible.length === 1 ? 'place' : 'places'} ·{' '}
+          {hasBasemap ? 'street basemap' : 'coordinate view'}
         </span>
       </div>
 

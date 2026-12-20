@@ -41,7 +41,7 @@ export function Home() {
       <div className="landing-strip" aria-label="What Aashray connects">
         <div className="landing-strip-item">
           <strong>Shelter discovery</strong>
-          <span>Official historical reports and synthetic pilot shelters with source and freshness.</span>
+          <span>Official historical shelter reports with capacity, occupancy and mapped locations.</span>
         </div>
         <div className="landing-strip-item">
           <strong>Volunteer shifts</strong>

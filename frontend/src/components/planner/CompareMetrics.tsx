@@ -5,7 +5,7 @@ export function CompareMetrics({plan}: {plan: Plan}) {
   const proposed = plan.proposedMetrics;
   const delta = Number(proposed.persons || 0) - Number(baseline.persons || 0);
   return (
-    <section className="paper-panel" aria-label="Baseline and optimised comparison">
+    <section className="paper-panel" aria-label="Baseline and optimized comparison">
       <div className="section-head">
         <div>
           <span className="eyebrow">Before and after</span>
@@ -43,7 +43,7 @@ export function CompareMetrics({plan}: {plan: Plan}) {
           </ul>
         </div>
         <div className="comparison-side">
-          <h3>Optimised Aashray plan</h3>
+          <h3>Optimized Aashray plan</h3>
           <div className="comparison-big">
             {String(proposed.persons ?? 0)} <small>people planned</small>
           </div>

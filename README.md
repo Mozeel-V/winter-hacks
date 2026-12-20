@@ -12,17 +12,15 @@ and human-approved mission dispatch.
 [Features](#features) · [Built on AWS](#built-on-aws) ·
 [Safety and data](#safety-and-data)
 
-> **Demo only.** Aashray is an educational prototype. It does not perform real
-> dispatch, confirm real-world bed availability or provide medical advice.
-
 ## Features
 
 ### Shelter and weather intelligence
 
 - Browse a searchable shelter directory with provenance, freshness, reported
   capacity and historical occupancy.
-- View a map with an accessible coordinate fallback when a map key is not
-  configured.
+- Explore mapped official DUSIB shelter locations on a live
+  OpenStreetMap-based map with a non-WebGL raster fallback and an accessible
+  coordinate fallback if map tiles fail to load.
 - Inspect hourly apparent and actual temperature, cold exposure estimates and
   stale or unknown forecast states.
 - Keep historical public reports clearly separate from confirmed operational
@@ -71,36 +69,17 @@ and human-approved mission dispatch.
 - **Cognito** provides hosted login, PKCE authorization code flow and role
   groups.
 - **EventBridge** schedules weather and shelter ingestion when enabled.
-- **Amazon Location** can provide an optional restricted browser map style.
+- **MapLibre and OpenFreeMap** render OpenStreetMap-based basemap tiles with
+  on-map attribution.
 
 ## Safety and data
 
-Aashray is designed around three separate layers of truth:
+Aashray keeps three layers separate: public DUSIB shelter reports, confirmed
+intake quotas and reservation ledgers. Public reports are historical and are
+never treated as live vacancy.
 
-1. Public shelter reports, which may be stale and are never treated as live
-   vacancy.
-2. Confirmed intake quotas entered by a coordinator or shelter operator for a
-   specific window.
-3. Reservation ledgers showing held and arrived people.
-
-All operational requests, volunteer identities, shelter quotas and missions in
-the hosted demo are fictional. DUSIB occupancy reports and Open-Meteo forecasts
-are external sources with their own terms. Travel and cold-load values are
-clearly labelled planning proxies, not navigation or clinical guidance.
-
-## Third-party notices and AI disclosure
-
-Aashray contains AI-assisted code generated using ChatGPT. Review, test, adapt
-and disclose actual tools used in the contest submission. Dependencies include
-React, React Router, Vite, TanStack Query, oidc-client-ts, MapLibre GL JS, AWS
-CDK, constructs, boto3, Beautiful Soup and pytest. Their upstream licenses
-apply. Generate a complete license inventory after installing and locking
-dependencies. AWS service terms apply. DUSIB and Open-Meteo are external data
-sources, not project-owned assets. Do not redistribute data unless permitted.
-No raw official data is bundled.
-
-## License and author
-
-MIT License. See [LICENSE](LICENSE).
-
-Created by Mozeel Vanwani.
+The hosted operations workspace uses fictional requests, volunteers, quotas,
+shifts and missions. Public shelter coordinates are approximate and intended
+for discovery only, not navigation. Weather comes from Open-Meteo. Travel,
+waiting and cold-load figures are planning proxies, not routing, medical or
+emergency guidance.
