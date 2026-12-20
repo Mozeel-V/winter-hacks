@@ -1,1 +1,57 @@
-import {useData} from '../api/queries';import {useAuth} from '../auth/AuthProvider';import {IntakeEditor} from '../components/shelters/IntakeEditor';import {ErrorState} from '../components/ui/ErrorState';import type {Shelter,Row} from '../api/contracts';export function Shelters(){const c=useData('/catalog/shelters?limit=500'),d=useData('/intakes');const{me}=useAuth();const all=(c.data?.items||[]).filter((s:Shelter)=>s.status==='ACTIVE'&&s.coordinates?.quality==='REVIEWED'&&(me?.roles.includes('COORDINATOR')||me?.shelterIds?.includes(s.shelterId)));return <><h1>Confirmed intake windows</h1><p>Only reviewed shelter records can be used for operations. Published occupancy is not a vacancy guarantee.</p><ErrorState error={d.error||c.error}/><div className="grid two">{all.map((s:Shelter)=>{const row=d.data?.items.find((r:Row)=>r.shelterId===s.shelterId);return <IntakeEditor key={s.shelterId+':'+(row?.version||0)} name={s.name} shelterId={s.shelterId} row={row}/>})}</div>{!all.length&&<p>No reviewed pilot shelters.</p>}</>}
+import {useData} from '../api/queries';
+import {useAuth} from '../auth/AuthProvider';
+import {IntakeEditor} from '../components/shelters/IntakeEditor';
+import {ErrorState} from '../components/ui/ErrorState';
+import {EmptyState} from '../components/ui/EmptyState';
+import {LoadingState} from '../components/ui/LoadingState';
+import type {Shelter, Row} from '../api/contracts';
+
+export function Shelters({operatorView = false}: {operatorView?: boolean}) {
+  const catalog = useData('/catalog/shelters?limit=500');
+  const intakes = useData('/intakes');
+  const {me} = useAuth();
+  const all = ((catalog.data?.items || []) as Shelter[]).filter(
+    shelter =>
+      shelter.status === 'ACTIVE' &&
+      shelter.coordinates?.quality === 'REVIEWED' &&
+      (me?.roles.includes('COORDINATOR') || me?.shelterIds?.includes(shelter.shelterId)),
+  );
+
+  return (
+    <div className="page-shell">
+      <div className="section-head">
+        <div>
+          <span className="eyebrow">{operatorView ? 'Shelter operator' : 'Confirmed intake'}</span>
+          <h1>{operatorView ? 'Your shelter, ready for tonight.' : 'Confirmed capacity, not guesswork.'}</h1>
+          <p>
+            Only reviewed pilot shelter records can be used for operations. Published historical occupancy is
+            advisory; the quota below is a separate human confirmation for a specific window.
+          </p>
+        </div>
+      </div>
+      <ErrorState error={intakes.error || catalog.error} />
+      {intakes.isLoading && !intakes.data ? (
+        <LoadingState message="Loading confirmed intake windows…" />
+      ) : all.length ? (
+        <div className="workspace-grid">
+          {all.map(shelter => {
+            const row = ((intakes.data?.items || []) as Row[]).find(item => item.shelterId === shelter.shelterId);
+            return (
+              <IntakeEditor
+                key={`${shelter.shelterId}:${row?.version || 0}`}
+                name={shelter.name}
+                shelterId={shelter.shelterId}
+                row={row}
+              />
+            );
+          })}
+        </div>
+      ) : (
+        <EmptyState
+          title="No reviewed pilot shelters."
+          message="A confirmed intake window can only be created for an active shelter with reviewed coordinates."
+        />
+      )}
+    </div>
+  );
+}

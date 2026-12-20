@@ -1,1 +1,7 @@
-export function LoadingState(){return <p className="muted" role="status">Loading…</p>}
+export function LoadingState({message = 'Gathering the latest picture…'}: {message?: string}) {
+  return (
+    <p className="loading-state" role="status">
+      {message}
+    </p>
+  );
+}

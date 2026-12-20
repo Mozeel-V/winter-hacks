@@ -1,1 +1,9 @@
-export function SourceBadge({kind}:{kind:string}){return <span className="badge">{({SYNTHETIC:'Synthetic demo',OFFICIAL_REPORT:'Official report',FORECAST:'Open-Meteo forecast'} as Record<string,string>)[kind]||kind||'Unknown'}</span>}
+const labels: Record<string, string> = {
+  SYNTHETIC: 'Synthetic demo',
+  OFFICIAL_REPORT: 'Official report',
+  FORECAST: 'Open-Meteo forecast',
+};
+
+export function SourceBadge({kind}: {kind: string}) {
+  return <span className="source-chip">{labels[kind] || kind || 'Unknown source'}</span>;
+}

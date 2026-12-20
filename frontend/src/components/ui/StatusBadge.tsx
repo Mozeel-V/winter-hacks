@@ -1,1 +1,17 @@
-export function StatusBadge({value}:{value:string}){return <span className={'badge '+(['OPEN','VERIFIED','AVAILABLE','ARRIVED','ACTIVE'].includes(value)?'good':['PAUSED','CLOSED','CANCELLED','WITHDRAWN'].includes(value)?'warn':'')}>{value?.replaceAll('_',' ')}</span>}
+const good = new Set(['OPEN', 'VERIFIED', 'AVAILABLE', 'ARRIVED', 'ACTIVE']);
+const warn = new Set(['PAUSED', 'CLOSED', 'CANCELLED', 'WITHDRAWN']);
+const urgent = new Set(['REPORTED', 'PICKED_UP']);
+const info = new Set(['HELD', 'ACCEPTED', 'EN_ROUTE', 'RESERVED']);
+
+export function StatusBadge({value}: {value: string}) {
+  const tone = good.has(value)
+    ? 'good'
+    : urgent.has(value)
+      ? 'urgent'
+      : warn.has(value)
+        ? 'warn'
+        : info.has(value)
+          ? 'info'
+          : '';
+  return <span className={`status-chip ${tone}`}>{value?.replaceAll('_', ' ') || 'Unknown'}</span>;
+}
