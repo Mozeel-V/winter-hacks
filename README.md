@@ -8,8 +8,9 @@ Aashray connects a public shelter directory and weather forecast with a private,
 synthetic operations workspace for confirmed intake quotas, volunteer shifts
 and human-approved mission dispatch.
 
-[Live Demo](DEPLOYED_URL) · [Features](#features) ·
-[Built on AWS](#built-on-aws) · [Safety and data](#safety-and-data)
+[Live Demo](https://yywh7fsmwl.execute-api.ap-south-1.amazonaws.com) ·
+[Features](#features) · [Built on AWS](#built-on-aws) ·
+[Safety and data](#safety-and-data)
 
 > **Demo only.** Aashray is an educational prototype. It does not perform real
 > dispatch, confirm real-world bed availability or provide medical advice.
@@ -61,12 +62,12 @@ and human-approved mission dispatch.
 
 ## Built on AWS
 
-- **CloudFront and private S3** serve the responsive single-page application.
-- **API Gateway and AWS Lambda** expose public catalogue and weather routes plus
-  authenticated operations routes.
+- **API Gateway and AWS Lambda** serve the responsive single-page application,
+  public catalogue and weather routes, and authenticated operations routes.
 - **DynamoDB** stores workspaces, confirmed quotas, missions, audit events and
   idempotency records with conditional transactions.
-- **S3 snapshots** store versioned, checksummed catalogue and weather data.
+- **Private S3 snapshots** store versioned, checksummed catalogue and weather
+  data.
 - **Cognito** provides hosted login, PKCE authorization code flow and role
   groups.
 - **EventBridge** schedules weather and shelter ingestion when enabled.
