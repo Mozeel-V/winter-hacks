@@ -181,7 +181,7 @@ export function Shifts() {
       ) : !volunteers.length ? (
         <div className="workspace-grid">
           <EmptyState
-            title="No fictional volunteers yet."
+            title="No volunteers yet."
             message="Add a volunteer profile with the form to begin shaping shifts."
           />
           <form
@@ -203,7 +203,7 @@ export function Shifts() {
               });
             }}
           >
-            <h2>Add fictional volunteer</h2>
+            <h2>Add volunteer</h2>
             <div className="formgrid">
               <label>
                 Volunteer ID or Cognito sub
@@ -423,7 +423,7 @@ export function Shifts() {
 
               <details className="paper-panel">
                 <summary style={{cursor: 'pointer', fontWeight: 600, color: 'var(--forest)'}}>
-                  Add another fictional volunteer
+                  Add another volunteer
                 </summary>
                 <form
                   className="stack"

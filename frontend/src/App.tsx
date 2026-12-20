@@ -42,7 +42,7 @@ export default function App() {
             <Route path="planner" element={<Planner />} />
             <Route path="missions" element={<Missions />} />
             <Route path="audit" element={<Audit />} />
-            <Route path="demo" element={<DemoControls />} />
+            <Route path="guide" element={<DemoControls />} />
           </Route>
           <Route
             path="volunteer"

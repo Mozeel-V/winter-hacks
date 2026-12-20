@@ -67,7 +67,7 @@ export function Missions() {
   const transition = (mission: Mission, action: string) => {
     const needsConfirm = ['PICKUP', 'ARRIVE', 'CANCEL', 'ESCALATE', 'CLEAR_ATTENTION'].includes(action);
     if (needsConfirm) {
-      const prompt = `Confirm ${action.replaceAll('_', ' ').toLowerCase()} for this fictional mission?`;
+      const prompt = `Confirm ${action.replaceAll('_', ' ').toLowerCase()} for this mission?`;
       if (!confirm(prompt)) return;
     }
     write.mutate({

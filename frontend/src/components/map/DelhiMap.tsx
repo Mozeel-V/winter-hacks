@@ -149,7 +149,7 @@ export function DelhiMap({
             className="map-schematic"
             viewBox="0 0 720 460"
             role="img"
-            aria-label="Illustrative Delhi location map with coordinate markers, not a road map"
+            aria-label="Illustrative Delhi location map with coordinate markers"
           >
             <defs>
               <pattern id="map-grain" width="30" height="30" patternUnits="userSpaceOnUse">
@@ -234,12 +234,12 @@ export function DelhiMap({
               );
             })}
             <text x="500" y="38" fill="#6D7871" fontSize="10.5" fontWeight="600">
-              Illustrative coordinates · no road basemap
+              Illustrative coordinate view
             </text>
           </svg>
         )}
         <span className="map-caption">
-          {visible.length} visible {visible.length === 1 ? 'place' : 'places'} · not a navigation map
+          {visible.length} visible {visible.length === 1 ? 'place' : 'places'} · coordinate view
         </span>
       </div>
 

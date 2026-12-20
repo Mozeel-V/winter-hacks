@@ -1,5 +1,5 @@
 const labels: Record<string, string> = {
-  SYNTHETIC: 'Synthetic demo',
+  SYNTHETIC: 'Synthetic pilot',
   OFFICIAL_REPORT: 'Official report',
   FORECAST: 'Open-Meteo forecast',
 };

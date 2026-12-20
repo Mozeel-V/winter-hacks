@@ -84,11 +84,10 @@ export function WeatherTimeline({weather, compact = false}: {weather: Row; compa
               Open-Meteo
             </a>
           ) : (
-            'Fictional demo values'
+            'Synthetic forecast'
           )}
         </span>
         <span>Retrieved {weather.retrievedAt || 'unknown'}</span>
-        <span>· planning proxy, not medical advice</span>
       </div>
     </section>
   );

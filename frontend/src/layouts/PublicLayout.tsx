@@ -1,7 +1,6 @@
 import {Link, NavLink, Outlet} from 'react-router-dom';
 import {useAuth} from '../auth/AuthProvider';
 import {BrandMark} from '../components/brand/BrandMark';
-import {Icon} from '../components/ui/Icon';
 
 export function PublicLayout() {
   const {me, login, logout} = useAuth();
@@ -39,21 +38,13 @@ export function PublicLayout() {
           )}
         </nav>
       </header>
-      <div className="demo-bar">
-        <Icon name="heart" size={13} /> Demo workspace · no real rescue dispatch
-      </div>
       <main className="site-main">
         <Outlet />
       </main>
       <footer className="site-footer">
         <div>
           <strong>aashray.</strong>
-          <p>Bringing warmth within reach. An intelligent winter relief and resource coordination platform powered by AWS.</p>
-        </div>
-        <div className="row wrap">
-          <Link to="/directory">Shelter directory</Link>
-          <Link to="/weather">Forecast</Link>
-          <Link to="/showcase">How planning works</Link>
+          <p>Bringing warmth within reach.</p>
         </div>
       </footer>
     </>

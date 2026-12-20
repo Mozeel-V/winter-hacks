@@ -83,7 +83,7 @@ export function Dashboard() {
       title: reported.length ? 'Reports waiting for a human check' : 'No reports waiting for verification',
       detail: reported.length
         ? 'Confirm consent and priority with the outreach team before a group can enter a plan.'
-        : 'New fictional reports will appear in the request inbox for review.',
+        : 'New outreach reports will appear in the request inbox for review.',
       value: String(reported.length),
       unit: 'to verify',
       to: '/requests',
@@ -144,9 +144,7 @@ export function Dashboard() {
             {reviewedShelters.length} reviewed {reviewedShelters.length === 1 ? 'shelter' : 'shelters'} ready for
             confirmed intake
           </div>
-          <div className="brief-meta-line">
-            Workspace epoch {String(data?.epoch ?? '—')} · all operational records are fictional
-          </div>
+          <div className="brief-meta-line">Workspace epoch {String(data?.epoch ?? '—')}</div>
           <div className="actions">
             <Link className="btn" to="/operations">
               Open operations centre
@@ -297,9 +295,7 @@ export function Dashboard() {
                 <strong>{attentionMissions.length}</strong>
               </li>
             </ul>
-            <div className="notice" style={{marginTop: '1rem'}}>
-              Counts came from this workspace only. Nothing here is an official bed availability or rescue statistic.
-            </div>
+
           </div>
         </section>
       )}

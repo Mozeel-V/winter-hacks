@@ -29,7 +29,7 @@ export function OperationsCentre() {
         id: shelter.shelterId,
         name: shelter.name,
         kind: 'Shelter',
-        detail: `${shelter.sourceKind === 'OFFICIAL_REPORT' ? 'Official report' : 'Synthetic pilot'} · ${shelter.status}`,
+        detail: `${shelter.sourceKind === 'OFFICIAL_REPORT' ? 'Official report' : 'Synthetic pilot shelter'} · ${shelter.status}`,
         status: shelter.status,
       }));
     const requestPins = requests.map(request => ({
@@ -110,7 +110,7 @@ export function OperationsCentre() {
           </p>
         )}
         <div className="notice" style={{marginTop: '0.75rem'}}>
-          The map plots reviewed coordinates and synthetic demo locations. It is not a navigation or dispatch map.
+          Reviewed shelter coordinates and active locations stay in one working view.
         </div>
         <ErrorState error={dashboard.error || catalog.error || weather.error} />
       </div>

@@ -73,8 +73,8 @@ export function CompareMetrics({plan}: {plan: Plan}) {
       </div>
       <div className="comparison-note">
         <span>
-          <strong>{delta >= 0 ? `+${delta}` : delta}</strong> additional people planned on identical inputs. Not
-          actual rescues. Distance is a road-factor proxy, not navigation.
+          <strong>{delta >= 0 ? `+${delta}` : delta}</strong> additional people planned on identical inputs.
+          Distance and travel use road-factor estimates.
         </span>
         <span>
           {String(plan.nodesVisited ?? 0)} nodes · {String(plan.elapsedMs ?? 0)} ms

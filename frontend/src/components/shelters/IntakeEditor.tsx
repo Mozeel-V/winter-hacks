@@ -89,7 +89,7 @@ export function IntakeEditor({shelterId, row, name}: {shelterId: string; row?: R
         </label>
         <label className="check">
           <input type="checkbox" checked={step} onChange={event => setStep(event.target.checked)} />
-          Step-free access confirmed for this demo
+          Step-free access confirmed
         </label>
         <label className="check">
           <input
@@ -97,7 +97,7 @@ export function IntakeEditor({shelterId, row, name}: {shelterId: string; row?: R
             checked={confirmed}
             onChange={event => setConfirmed(event.target.checked)}
           />
-          I confirm this fictional intake quota and eligibility
+          I confirm this intake quota and eligibility
         </label>
         <button type="submit" disabled={!confirmed || write.isPending}>
           {write.isPending ? 'Saving…' : 'Save window'}

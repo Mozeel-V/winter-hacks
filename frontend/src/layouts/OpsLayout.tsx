@@ -11,7 +11,7 @@ const navItems: Array<[string, string, IconName]> = [
   ['planner', 'Optimisation', 'route'],
   ['missions', 'Missions', 'compass'],
   ['audit', 'Audit trail', 'layers'],
-  ['demo', 'Demo guide', 'info'],
+  ['guide', 'Walkthrough', 'info'],
 ];
 
 const labels: Record<string, string> = Object.fromEntries(
@@ -42,7 +42,6 @@ export function OpsLayout() {
           ))}
         </nav>
         <div className="ops-sidebar-foot">
-          <span>Demo workspace. Human approval required before any commitment.</span>
           <NavLink to="/">Open public site</NavLink>
         </div>
       </aside>
@@ -51,7 +50,6 @@ export function OpsLayout() {
           <span className="crumb">
             Aashray workspace / <strong>{current}</strong>
           </span>
-          <span className="tag">DEMO · synthetic operations</span>
         </div>
         <div className={location.pathname === '/operations' ? 'ops-content flush' : 'ops-content'}>
           <Outlet />

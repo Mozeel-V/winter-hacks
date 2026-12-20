@@ -48,8 +48,7 @@ export function Showcase() {
             </li>
           </ol>
           <p className="notice">
-            This is a synthetic demonstration, not a claim about real shelter suitability. The planner only uses
-            confirmed intake windows, reviewed coordinates and human-verified need tags.
+            The planner only uses confirmed intake windows, reviewed coordinates and human-verified need tags.
           </p>
         </div>
       </section>

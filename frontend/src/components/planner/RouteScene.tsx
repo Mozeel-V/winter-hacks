@@ -112,7 +112,7 @@ export function RouteScene({
         <span>
           <i className="route-dot" style={{background: '#A84D2D'}} /> Shelter
         </span>
-        <span>{assignments.length} {assignments.length === 1 ? 'route' : 'routes'} · proxy path, not navigation</span>
+        <span>{assignments.length} {assignments.length === 1 ? 'route' : 'routes'} · estimated paths</span>
       </div>
     </section>
   );

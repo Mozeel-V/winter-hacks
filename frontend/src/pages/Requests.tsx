@@ -28,8 +28,8 @@ export function Requests() {
           <span className="eyebrow">Request inbox</span>
           <h1>Every report gets a human decision.</h1>
           <p>
-            Review fictional outreach reports with consent, party size, needs and confirmed priority. No names,
-            phone numbers or medical notes belong here.
+            Review outreach reports with consent, party size, needs and confirmed priority. Keep names, phone
+            numbers and medical notes out of this workspace.
           </p>
         </div>
         <span className="tag">{requests.length} reports</span>
@@ -75,7 +75,7 @@ export function Requests() {
                           className="btn btn-small"
                           disabled={write.isPending}
                           onClick={() => {
-                            if (confirm('Confirm fictional group consent and priority?')) {
+                            if (confirm('Confirm group consent and priority?')) {
                               write.mutate({
                                 path: `/requests/${request.requestId}/verify`,
                                 body: {
@@ -96,7 +96,7 @@ export function Requests() {
                           className="btn btn-small btn-secondary"
                           disabled={write.isPending}
                           onClick={() => {
-                            if (confirm('Close this synthetic request as withdrawn?')) {
+                            if (confirm('Close this request as withdrawn?')) {
                               write.mutate({
                                 path: `/requests/${request.requestId}/close`,
                                 body: {
@@ -117,16 +117,15 @@ export function Requests() {
             ) : (
               <EmptyState
                 title="The inbox is quiet."
-                message="Create a fictional report to test the coordinator workflow."
+                message="Create a new report to begin the coordinator workflow."
               />
             )}
             <ErrorState error={write.error} />
           </section>
 
           <aside className="form-panel">
-            <span className="eyebrow no-rule">New synthetic report</span>
-            <h2>Add a fictional group</h2>
-            <p className="form-note">Fictional requests only. Do not enter real beneficiary information.</p>
+            <span className="eyebrow no-rule">New report</span>
+            <h2>Add a group</h2>
             <form
               className="stack"
               onSubmit={event => {
@@ -193,7 +192,7 @@ export function Requests() {
                   checked={consent}
                   onChange={event => setConsent(event.target.checked)}
                 />
-                Synthetic consent recorded for this fictional report
+                Consent recorded for this report
               </label>
               <button type="submit" disabled={write.isPending}>
                 {write.isPending ? 'Saving…' : 'Create report'}

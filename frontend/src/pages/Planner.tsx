@@ -133,7 +133,7 @@ export function Planner() {
                   : 'Optimise all verified'}
             </button>
             <span className="muted" style={{fontSize: '0.76rem'}}>
-              Planning uses proxy travel and cold-load estimates, not live navigation.
+              Planning compares estimated travel and cold-load values across identical inputs.
             </span>
           </div>
           <ErrorState error={requestWrite.error || requestsQuery.error || dashboardQuery.error || catalogQuery.error} />
@@ -246,7 +246,7 @@ export function Planner() {
                     checked={ack}
                     onChange={event => setAck(event.target.checked)}
                   />
-                  I acknowledge estimated routes, weather limitations and fictional operations.
+                  I acknowledge estimated routes and weather limitations.
                 </label>
                 <button
                   type="button"

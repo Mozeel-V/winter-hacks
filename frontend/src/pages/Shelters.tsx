@@ -24,8 +24,8 @@ export function Shelters({operatorView = false}: {operatorView?: boolean}) {
           <span className="eyebrow">{operatorView ? 'Shelter operator' : 'Confirmed intake'}</span>
           <h1>{operatorView ? 'Your shelter, ready for tonight.' : 'Confirmed capacity, not guesswork.'}</h1>
           <p>
-            Only reviewed pilot shelter records can be used for operations. Published historical occupancy is
-            advisory; the quota below is a separate human confirmation for a specific window.
+            Published historical occupancy is advisory; the quota below is a separate confirmation for a specific
+            window.
           </p>
         </div>
       </div>
@@ -48,7 +48,7 @@ export function Shelters({operatorView = false}: {operatorView?: boolean}) {
         </div>
       ) : (
         <EmptyState
-          title="No reviewed pilot shelters."
+          title="No reviewed shelters."
           message="A confirmed intake window can only be created for an active shelter with reviewed coordinates."
         />
       )}

@@ -19,7 +19,7 @@ type CatalogResponse = {
 const sourceOptions: Array<[string, string]> = [
   ['ALL', 'All sources'],
   ['OFFICIAL_REPORT', 'Official report'],
-  ['SYNTHETIC', 'Synthetic demo'],
+  ['SYNTHETIC', 'Synthetic pilot'],
 ];
 
 export function ShelterDirectory() {
@@ -45,7 +45,7 @@ export function ShelterDirectory() {
       id: shelter.shelterId,
       name: shelter.name,
       kind: 'Shelter',
-      detail: `${shelter.sourceKind === 'OFFICIAL_REPORT' ? 'Official historical report' : 'Synthetic demo shelter'} · ${shelter.status}`,
+      detail: `${shelter.sourceKind === 'OFFICIAL_REPORT' ? 'Official historical report' : 'Synthetic pilot shelter'} · ${shelter.status}`,
       status: shelter.status,
     }));
 
@@ -56,8 +56,8 @@ export function ShelterDirectory() {
           <span className="eyebrow">Shelter discovery · Delhi</span>
           <h1>Find a place that fits tonight.</h1>
           <p>
-            Browse official historical shelter reports alongside clearly labelled synthetic pilot records. Open a
-            card to locate it on the map, check reported capacity and understand what is known.
+            Browse official historical shelter reports alongside synthetic pilot records. Open a card to locate it
+            on the map, check reported capacity and understand what is known.
           </p>
         </div>
         <div className="discovery-tools">
@@ -163,8 +163,8 @@ export function ShelterDirectory() {
                   </span>
                 </div>
                 <p className="notice" style={{margin: '0.7rem 0 0'}}>
-                  Historical occupancy is advisory. Operational planning only uses a separately confirmed intake
-                  window entered by a coordinator or shelter operator.
+                  Historical occupancy stays advisory; operational planning uses a separately confirmed intake
+                  window.
                 </p>
               </section>
             )}

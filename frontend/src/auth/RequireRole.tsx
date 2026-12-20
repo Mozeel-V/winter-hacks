@@ -21,7 +21,7 @@ export function RequireRole({roles, children}: {roles: string[]; children: React
         </div>
         <span className="eyebrow">Operations workspace</span>
         <h2>Sign in to coordinate tonight’s response.</h2>
-        <p>Access is restricted to approved demo accounts for coordinators, volunteers and shelter operators.</p>
+        <p>Access is restricted to approved accounts for coordinators, volunteers and shelter operators.</p>
         <button type="button" onClick={login}>
           Continue with Cognito
         </button>
@@ -35,7 +35,7 @@ export function RequireRole({roles, children}: {roles: string[]; children: React
           <BrandMark size={46} />
         </div>
         <h2>This area belongs to another role.</h2>
-        <p>Your account does not have access to this workspace. Return to the public home page or use the matching demo account.</p>
+        <p>Your account does not have access to this workspace. Return to the public home page or use the matching role account.</p>
       </section>
     );
   }

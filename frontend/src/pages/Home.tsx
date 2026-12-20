@@ -30,7 +30,6 @@ export function Home() {
           <div className="hero-footnote">
             <span>Bringing Warmth Within Reach.</span>
             <span>Human confirmation before every commitment.</span>
-            <span>Demo data clearly labelled.</span>
           </div>
         </div>
         <div className="hero-art-wrap">
@@ -42,7 +41,7 @@ export function Home() {
       <div className="landing-strip" aria-label="What Aashray connects">
         <div className="landing-strip-item">
           <strong>Shelter discovery</strong>
-          <span>Official historical reports and clearly labelled synthetic pilot shelters, never presented as live vacancy.</span>
+          <span>Official historical reports and synthetic pilot shelters with source and freshness.</span>
         </div>
         <div className="landing-strip-item">
           <strong>Volunteer shifts</strong>
@@ -173,7 +172,7 @@ export function Home() {
           <span className="eyebrow no-rule">Aashray · bringing warmth within reach</span>
           <h2>Bringing warmth within reach is a team sport.</h2>
           <p>
-            Explore the public shelter directory, or sign in to the demo workspace to walk through the full
+            Explore the public shelter directory, or sign in to the operations workspace to walk through the full
             coordinator, volunteer and operator flow.
           </p>
         </div>

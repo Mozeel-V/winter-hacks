@@ -56,15 +56,10 @@ export function ShelterCard({
             >
               <div className="advisory-fill" style={{width: `${occupancyPct}%`}} />
             </div>
-            <small>
-              Historical occupancy is advisory only. It is not a confirmed vacancy or live availability.
-            </small>
+            <small>Historical occupancy is advisory only.</small>
           </>
         ) : (
-          <small>
-            Occupancy is unknown or missing in the published report. Historical records are never treated as
-            confirmed beds.
-          </small>
+          <small>Occupancy is unknown or missing in the published report.</small>
         )}
       </div>
 
@@ -74,7 +69,7 @@ export function ShelterCard({
             Official shelter details
           </a>
         ) : (
-          <span className="listing-link">Synthetic demo record</span>
+          <span className="listing-link">Synthetic pilot record</span>
         )}
         {onSelect && (
           <button type="button" className="btn btn-small btn-secondary" onClick={onSelect}>

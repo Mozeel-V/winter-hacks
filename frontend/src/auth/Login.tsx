@@ -10,7 +10,7 @@ export function Login() {
       </div>
       <span className="eyebrow">Welcome back</span>
       <h2>Sign in to coordinate with care.</h2>
-      <p>Use an approved demo account to open the operations workspace.</p>
+      <p>Use an approved account to open the operations workspace.</p>
       <button type="button" onClick={login}>
         Continue with Cognito
       </button>
