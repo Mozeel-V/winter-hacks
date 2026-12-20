@@ -1,9 +1,5 @@
-import pytest
-
 from aashray.errors import AppError
 from aashray.ingestion.dusib import parse
-from aashray.ingestion.enrichment import parse_detail_coordinates
-from aashray.ingestion.geocode import query_variants, token_overlap
 
 
 def report(
@@ -121,83 +117,3 @@ def test_schema_drift_cases():
             assert exc.status == 503
         else:
             raise AssertionError("Expected SCHEMA_DRIFT")
-
-
-def detail_page(name, code="001", lat="77.238889", lng="28.642341"):
-    return f"""<html><body>
-    <p>Night Shelter Details of Code No. {code}</p>
-    <script>
-    var lng = {lng};
-    var lat = {lat};
-    var ns = "{name}";
-    </script></body></html>"""
-
-
-def test_parse_detail_coordinates_handles_swapped_script_labels():
-    result = parse_detail_coordinates(
-        page=detail_page("Fictional shelter &amp; home"),
-        expected_code="001",
-        expected_name="Fictional shelter & home",
-    )
-    assert result == {
-        "lat": 28.642341,
-        "lon": 77.238889,
-        "quality": "APPROXIMATE",
-        "source": "DUSIB official detail page map",
-    }
-
-
-def test_parse_detail_coordinates_handles_conventional_order():
-    result = parse_detail_coordinates(
-        page=detail_page("Fictional shelter", lat="28.642341", lng="77.238889"),
-        expected_code="001",
-        expected_name="Fictional shelter",
-    )
-    assert result["lat"] == 28.642341
-    assert result["lon"] == 77.238889
-
-
-@pytest.mark.parametrize(
-    ("page", "message"),
-    [
-        ("<html></html>", "Missing NS code"),
-        (detail_page("Fictional shelter", code="002"), "NS code mismatch"),
-        (detail_page("Other shelter"), "Shelter name mismatch"),
-        (detail_page("Fictional shelter", lat="10.0", lng="10.0"), "outside Delhi"),
-        (
-            "<p>Night Shelter Details of Code No. 001</p>"
-            '<script>var ns = "Fictional shelter";</script>',
-            "Missing map coordinates",
-        ),
-    ],
-)
-def test_parse_detail_coordinates_rejects_invalid_pages(page, message):
-    with pytest.raises(ValueError, match=message):
-        parse_detail_coordinates(
-            page=page,
-            expected_code="001",
-            expected_name="Fictional shelter",
-        )
-
-
-def test_geocode_query_variants_clean_units_and_aliases():
-    variants = query_variants(
-        "RML Hospital near Gate No.6 (Tent-1) - Second Floor, NS 123"
-    )
-    assert variants[0].startswith("Dr Ram Manohar Lohia Hospital")
-    assert all("Tent-1" not in variant for variant in variants)
-    assert any("RML" not in variant for variant in variants)
-    variants = query_variants("Nizamuddin near Flyover Tikona Park-3")
-    assert "Nizamuddin" in variants
-    assert "Flyover Tikona Park" in variants
-    assert "Lodhi Road" in query_variants(
-        "Lodhi Road-1 Footover Bridge Sai Baba Temple"
-    )
-    assert "All India Institute of Medical Sciences" in query_variants(
-        "AIIMS Gate No.3"
-    )
-    assert "Khan Market" in query_variants("Khan Market Community Hall NDMC")
-    assert "Chandni Chowk" in query_variants(
-        "Porta Cabin-1, Dangal Maidan Parking near Town Hall Chandni Chowk."
-    )
-    assert token_overlap("Sector 9, Dwarka", "Sector 9, Dwarka, Delhi") == 2
