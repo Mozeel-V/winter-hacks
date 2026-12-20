@@ -7,6 +7,7 @@ import {LoadingState} from '../components/ui/LoadingState';
 import {Icon} from '../components/ui/Icon';
 import type {Row, Shelter} from '../api/contracts';
 import {formatISTDate} from '../lib/weather';
+import {formatTime} from '../lib/time';
 
 export function Dashboard() {
   const dashboard = useData('/dashboard');
@@ -250,7 +251,7 @@ export function Dashboard() {
                     </div>
                     <p style={{margin: 0, fontSize: '0.8rem'}}>
                       Volunteer {String(mission.volunteerId).slice(0, 18)} · arrival proxy{' '}
-                      {mission.arrivalAt ? new Date(String(mission.arrivalAt)).toLocaleTimeString('en-IN', {timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit'}) : '—'} IST
+                      {formatTime(mission.arrivalAt)}
                     </p>
                     {mission.attentionReason && (
                       <p className="mission-attention" style={{margin: 0}}>

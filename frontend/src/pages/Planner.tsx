@@ -8,6 +8,7 @@ import {RouteScene} from '../components/planner/RouteScene';
 import {ErrorState} from '../components/ui/ErrorState';
 import {EmptyState} from '../components/ui/EmptyState';
 import {Icon} from '../components/ui/Icon';
+import {formatDateTime} from '../lib/time';
 
 export function Planner() {
   const requestsQuery = useData('/requests');
@@ -274,15 +275,7 @@ export function Planner() {
                 >
                   {approveWrite.isPending ? 'Committing plan…' : 'Approve atomically'}
                 </button>
-                <p>
-                  Preview valid until{' '}
-                  {new Date(plan.validUntil).toLocaleTimeString('en-IN', {
-                    timeZone: 'Asia/Kolkata',
-                    hour: 'numeric',
-                    minute: '2-digit',
-                  })}{' '}
-                  IST
-                </p>
+                <p>Preview valid until {formatDateTime(plan.validUntil)}</p>
               </div>
               <ErrorState error={approveWrite.error} />
               {approveWrite.isSuccess && (

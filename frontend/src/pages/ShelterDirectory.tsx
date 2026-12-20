@@ -8,6 +8,7 @@ import {LoadingState} from '../components/ui/LoadingState';
 import {Icon} from '../components/ui/Icon';
 import {SourceBadge} from '../components/ui/SourceBadge';
 import type {Shelter} from '../api/contracts';
+import {formatDate, formatDateTime} from '../lib/time';
 
 type CatalogResponse = {
   items: Shelter[];
@@ -99,10 +100,10 @@ export function ShelterDirectory() {
             <div className="row between wrap">
               <p className="muted" style={{margin: 0, fontSize: '0.8rem'}}>
                 <strong>{rows.length}</strong> {rows.length === 1 ? 'shelter' : 'shelters'} shown
-                {data.data?.retrievedAt ? ` · snapshot ${data.data.retrievedAt}` : ''}
+                {data.data?.retrievedAt ? ` · snapshot ${formatDateTime(data.data.retrievedAt)}` : ''}
               </p>
               {data.data?.sourceUpdatedAt && (
-                <small>Report updated {data.data.sourceUpdatedAt}</small>
+                <small>Report updated {formatDate(data.data.sourceUpdatedAt)}</small>
               )}
             </div>
 

@@ -6,6 +6,7 @@ import {EmptyState} from '../components/ui/EmptyState';
 import {LoadingState} from '../components/ui/LoadingState';
 import {Icon} from '../components/ui/Icon';
 import type {Row} from '../api/contracts';
+import {formatDateTime} from '../lib/time';
 
 const needOptions = ['GENERAL', 'STEP_FREE', 'WHEELCHAIR_SPACE', 'FAMILY_TOGETHER', 'WOMEN_ONLY', 'OTHER_REVIEW'];
 
@@ -66,7 +67,7 @@ export function Requests() {
                     </div>
                     <p style={{margin: 0, fontSize: '0.78rem'}}>
                       Approximate location {Number(request.location?.lat).toFixed(3)},{' '}
-                      {Number(request.location?.lon).toFixed(3)} · created {String(request.createdAt || '—')}
+                      {Number(request.location?.lon).toFixed(3)} · created {formatDateTime(request.createdAt)}
                     </p>
                     <div className="actions">
                       {request.state === 'REPORTED' && (

@@ -907,6 +907,7 @@ label.check input,
   padding: 1.35rem;
   border: 1px solid var(--line);
   background: var(--paper);
+  border-radius: 24px 16px 26px 16px;
 }
 
 .role-note:first-child {
@@ -922,6 +923,16 @@ label.check input,
 
 .role-note:first-child p {
   color: rgba(245, 239, 229, 0.75);
+}
+
+.role-note:nth-child(2) {
+  border-color: rgba(40, 61, 52, 0.12);
+  border-radius: 18px 28px 16px 26px;
+  background: var(--sage-soft);
+}
+
+.role-note:nth-child(2) .tag {
+  background: var(--paper);
 }
 
 .role-note:last-child {

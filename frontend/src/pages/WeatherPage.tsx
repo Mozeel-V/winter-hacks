@@ -7,6 +7,7 @@ import {LoadingState} from '../components/ui/LoadingState';
 import {SourceBadge} from '../components/ui/SourceBadge';
 import {Icon} from '../components/ui/Icon';
 import {describeWeather, formatISTTime, type ForecastHour} from '../lib/weather';
+import {formatDateTime} from '../lib/time';
 
 function tempColor(value: number | null | undefined) {
   if (value === null || value === undefined) return '#DCD1C1';
@@ -89,7 +90,7 @@ export function WeatherPage() {
               {weather && <SourceBadge kind={weather.sourceKind} />}
             </div>
             <p className="muted" style={{marginBottom: 0, fontSize: '0.8rem'}}>
-              {selected ? `${formatISTTime(selected.validAt)} IST · apparent temperature across forecast points` : 'Select an hour to inspect the map.'}
+              {selected ? `${formatISTTime(selected.validAt)} · apparent temperature across forecast points` : 'Select an hour to inspect the map.'}
             </p>
           </div>
           <svg viewBox="0 0 680 360" role="img" aria-label="Forecast locations across Delhi with apparent temperatures">
@@ -122,7 +123,7 @@ export function WeatherPage() {
           </svg>
           <div style={{padding: '0.75rem 1.25rem 1rem'}} className="weather-source-line">
             <span>Shaded circles show apparent temperature at each published forecast point.</span>
-            {weather && <span>Snapshot {weather.retrievedAt || 'unknown'}</span>}
+            {weather && <span>Snapshot {formatDateTime(weather.retrievedAt, 'unknown')}</span>}
           </div>
         </section>
 
@@ -135,7 +136,7 @@ export function WeatherPage() {
                 <div className="row between top">
                   <div>
                     <span className="eyebrow no-rule">Hourly brief</span>
-                    <h2>{selected ? formatISTTime(selected.validAt) : 'Tonight'} IST</h2>
+                    <h2>{selected ? formatISTTime(selected.validAt) : 'Tonight'}</h2>
                   </div>
                   <Icon name="cloud" size={26} />
                 </div>

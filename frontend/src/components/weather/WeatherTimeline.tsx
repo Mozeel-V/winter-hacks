@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import type {Row} from '../../api/contracts';
 import {describeWeather, formatISTTime} from '../../lib/weather';
+import {formatDateTime} from '../../lib/time';
 import {SourceBadge} from '../ui/SourceBadge';
 import {Icon} from '../ui/Icon';
 
@@ -41,7 +42,7 @@ export function WeatherTimeline({weather, compact = false}: {weather: Row; compa
                 : Math.round(selected.temperatureC)}
               ° actual
               <br />
-              {formatISTTime(selected.validAt)} IST
+              {formatISTTime(selected.validAt)}
             </span>
           </div>
           <p className="weather-meaning">{summary.meaning}</p>
@@ -87,7 +88,7 @@ export function WeatherTimeline({weather, compact = false}: {weather: Row; compa
             'Synthetic forecast'
           )}
         </span>
-        <span>Retrieved {weather.retrievedAt || 'unknown'}</span>
+        <span>Retrieved {formatDateTime(weather.retrievedAt, 'unknown')}</span>
       </div>
     </section>
   );

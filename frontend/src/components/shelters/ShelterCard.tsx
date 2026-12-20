@@ -1,4 +1,5 @@
 import type {Shelter} from '../../api/contracts';
+import {formatDate} from '../../lib/time';
 import {SourceBadge} from '../ui/SourceBadge';
 import {StatusBadge} from '../ui/StatusBadge';
 import {Icon} from '../ui/Icon';
@@ -40,7 +41,7 @@ export function ShelterCard({
         </span>
         <span>
           <strong>{occupancy ?? 'Unknown'}</strong> latest night
-          {s.latestNightDate ? ` · ${s.latestNightDate}` : ''}
+          {s.latestNightDate ? ` · ${formatDate(s.latestNightDate)}` : ''}
         </span>
         {s.type && <span>{s.type}</span>}
         {s.nsCode && <span>NS {s.nsCode}</span>}
