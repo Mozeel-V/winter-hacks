@@ -12,9 +12,6 @@ and human-approved mission dispatch.
 [Features](#features) · [Built on AWS](#built-on-aws) ·
 [Safety and data](#safety-and-data)
 
-> **Demo only.** Aashray is an educational prototype. It does not perform real
-> dispatch, confirm real-world bed availability or provide medical advice.
-
 ## Features
 
 ### Shelter and weather intelligence
@@ -77,36 +74,12 @@ and human-approved mission dispatch.
 
 ## Safety and data
 
-Aashray is designed around three separate layers of truth:
+Aashray keeps three layers separate: public DUSIB shelter reports, confirmed
+intake quotas and reservation ledgers. Public reports are historical and are
+never treated as live vacancy.
 
-1. Public shelter reports, which may be stale and are never treated as live
-   vacancy.
-2. Confirmed intake quotas entered by a coordinator or shelter operator for a
-   specific window.
-3. Reservation ledgers showing held and arrived people.
-
-All operational requests, volunteer identities, shelter quotas and missions in
-the hosted demo are fictional. DUSIB occupancy reports, DUSIB detail-page map
-points and Open-Meteo forecasts are external sources with their own terms.
-Shelter coordinates from DUSIB detail pages are marked approximate, and
-official listings without a published map point use approximate OpenStreetMap
-geocoding for discovery only, not navigation. Travel and cold-load values are
-clearly labelled planning proxies, not clinical guidance.
-
-## Third-party notices and AI disclosure
-
-Aashray contains AI-assisted code generated using ChatGPT. Review, test, adapt
-and disclose actual tools used in the contest submission. Dependencies include
-React, React Router, Vite, TanStack Query, oidc-client-ts, MapLibre GL JS, AWS
-CDK, constructs, boto3, Beautiful Soup and pytest. Their upstream licenses
-apply. Generate a complete license inventory after installing and locking
-dependencies. AWS service terms apply. DUSIB, Open-Meteo, OpenFreeMap,
-OpenMapTiles, OpenStreetMap, Photon and Nominatim are external data and map
-sources, not project-owned assets. Do not redistribute data unless permitted.
-No raw official data is bundled.
-
-## License and author
-
-MIT License. See [LICENSE](LICENSE).
-
-Created by Mozeel Vanwani.
+The hosted operations workspace uses fictional requests, volunteers, quotas,
+shifts and missions. Public shelter coordinates are approximate and intended
+for discovery only, not navigation. Weather comes from Open-Meteo. Travel,
+waiting and cold-load figures are planning proxies, not routing, medical or
+emergency guidance.

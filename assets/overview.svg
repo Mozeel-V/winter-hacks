@@ -1,106 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
   <title id="title">Aashray | Bringing Warmth Within Reach workflow overview</title>
-  <desc id="desc">An intelligent winter relief and resource coordination platform powered by AWS. Shelter and weather inputs feed confirmed intake quotas and volunteer shifts, which are evaluated by a constraint-aware planner and committed through atomic approval into tracked missions.</desc>
+  <desc id="desc">An intelligent winter relief and resource coordination platform powered by AWS. Official shelter reports and multi-area weather forecasts feed confirmed intake quotas and volunteer shifts, which are compared by a constraint-aware optimizer and committed through atomic approval into tracked missions.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f7f9f5"/>
-      <stop offset="1" stop-color="#e8f0eb"/>
-    </linearGradient>
-    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#176d5d"/>
-      <stop offset="1" stop-color="#0f5045"/>
-    </linearGradient>
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#173c38" flood-opacity="0.12"/>
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#283D34" flood-opacity="0.11"/>
     </filter>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d9a053"/>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#A84D2D"/>
     </marker>
+    <pattern id="grain" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="rgba(40,61,52,0.035)"/>
+    </pattern>
   </defs>
 
-  <rect width="1200" height="620" fill="url(#bg)"/>
+  <rect width="1200" height="640" fill="#F5EFE5"/>
+  <rect width="1200" height="640" fill="url(#grain)"/>
+  <ellipse cx="1080" cy="86" rx="190" ry="120" fill="#E7B66B" opacity="0.16"/>
+  <ellipse cx="112" cy="584" rx="210" ry="110" fill="#A4B39A" opacity="0.18"/>
+  <path d="M0 206C180 172 340 226 520 198S900 148 1200 196V226C900 178 700 248 520 226S180 204 0 238Z" fill="#A4B39A" opacity="0.13"/>
 
-  <rect x="56" y="44" width="56" height="56" rx="16" fill="url(#brand)"/>
-  <text x="84" y="83" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="800" fill="#ffffff">W</text>
-  <text x="132" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="800" fill="#173c38">Aashray | Bringing Warmth Within Reach</text>
-  <text x="132" y="98" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#526c64">An intelligent winter relief and resource coordination platform powered by AWS.</text>
+  <g transform="translate(52 40) scale(1.15)">
+    <path d="M7 30 32 9l25 21" fill="none" stroke="#A84D2D" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 30v23h40V30" fill="none" stroke="#A84D2D" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 46.5s-11-6.7-11-14.1a5.2 5.2 0 0 1 9.8-2.5l1.2 2 1.2-2a5.2 5.2 0 0 1 9.8 2.5c0 7.4-11 14.1-11 14.1Z" fill="#A84D2D"/>
+  </g>
+  <text x="146" y="78" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="44" font-weight="600" letter-spacing="-1" fill="#283D34">aashray.</text>
+  <text x="148" y="103" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="0.2" fill="#A84D2D">Bringing warmth within reach.</text>
 
-  <rect x="884" y="54" width="260" height="36" rx="18" fill="#f8e9d4" stroke="#e5aa60"/>
-  <text x="1014" y="78" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#775321">DEMO ONLY · NO REAL DISPATCH</text>
+  <rect x="844" y="42" width="304" height="38" rx="19" fill="#FFFDF9" stroke="#E7B66B" stroke-width="1.5"/>
+  <text x="996" y="66" text-anchor="middle" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#283D34">WINTER RELIEF COORDINATION · DELHI</text>
 
-  <text x="56" y="165" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#526c64">From fragmented shelter and weather signals to an explainable, transactional action plan.</text>
+  <text x="52" y="165" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="27" font-weight="500" fill="#283D34">From street-level shelter data to a warmer, fairer night.</text>
+  <text x="52" y="195" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="14.5" fill="#5E6E65">An intelligent winter relief and resource coordination platform powered by AWS.</text>
 
-  <g font-family="Segoe UI, Arial, sans-serif">
+  <g font-family="'DM Sans', 'Segoe UI', Arial, sans-serif">
     <g filter="url(#shadow)">
-      <rect x="56" y="210" width="196" height="214" rx="18" fill="#ffffff" stroke="#dce4de"/>
-      <rect x="56" y="210" width="196" height="10" rx="5" fill="#176d5d"/>
-      <text x="78" y="250" font-size="13" font-weight="700" letter-spacing="1" fill="#176d5d">01 · PUBLIC DATA</text>
-      <text x="78" y="286" font-size="20" font-weight="700" fill="#173c38">Shelter catalogue</text>
-      <text x="78" y="316" font-size="14" fill="#526c64">Historical reports,</text>
-      <text x="78" y="338" font-size="14" fill="#526c64">capacity, occupancy,</text>
-      <text x="78" y="360" font-size="14" fill="#526c64">source and freshness.</text>
-      <text x="78" y="394" font-size="12" font-weight="700" fill="#18846f">SOURCE-LINKED</text>
+      <rect x="52" y="236" width="204" height="232" rx="24" fill="#FFFDF9" stroke="#E3D8C7"/>
+      <rect x="52" y="236" width="204" height="9" rx="4.5" fill="#A84D2D"/>
+      <text x="72" y="276" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#A84D2D">01 · PUBLIC DATA</text>
+      <text x="72" y="310" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="21" font-weight="500" fill="#283D34">Shelter catalogue</text>
+      <text x="72" y="340" font-size="13" fill="#5E6E65">Official DUSIB reports,</text>
+      <text x="72" y="360" font-size="13" fill="#5E6E65">mapped locations,</text>
+      <text x="72" y="380" font-size="13" fill="#5E6E65">capacity and freshness.</text>
+      <text x="72" y="438" font-size="11" font-weight="700" letter-spacing="0.8" fill="#A84D2D">SOURCE-LINKED</text>
     </g>
 
     <g filter="url(#shadow)">
-      <rect x="278" y="210" width="196" height="214" rx="18" fill="#ffffff" stroke="#dce4de"/>
-      <rect x="278" y="210" width="196" height="10" rx="5" fill="#5374bc"/>
-      <text x="300" y="250" font-size="13" font-weight="700" letter-spacing="1" fill="#5374bc">02 · WEATHER</text>
-      <text x="300" y="286" font-size="20" font-weight="700" fill="#173c38">Cold outlook</text>
-      <text x="300" y="316" font-size="14" fill="#526c64">Hourly forecast,</text>
-      <text x="300" y="338" font-size="14" fill="#526c64">apparent temperature</text>
-      <text x="300" y="360" font-size="14" fill="#526c64">and exposure proxy.</text>
-      <text x="300" y="394" font-size="12" font-weight="700" fill="#5374bc">OPEN-METEO</text>
+      <rect x="275" y="236" width="204" height="232" rx="24" fill="#FFFDF9" stroke="#E3D8C7"/>
+      <rect x="275" y="236" width="204" height="9" rx="4.5" fill="#A4B39A"/>
+      <text x="295" y="276" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#4D6A58">02 · WEATHER</text>
+      <text x="295" y="310" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="21" font-weight="500" fill="#283D34">Where cold settles</text>
+      <text x="295" y="340" font-size="13" fill="#5E6E65">Nine Delhi areas,</text>
+      <text x="295" y="360" font-size="13" fill="#5E6E65">hourly apparent</text>
+      <text x="295" y="380" font-size="13" fill="#5E6E65">temperature and exposure.</text>
+      <text x="295" y="438" font-size="11" font-weight="700" letter-spacing="0.8" fill="#4D6A58">OPEN-METEO</text>
     </g>
 
     <g filter="url(#shadow)">
-      <rect x="500" y="210" width="196" height="214" rx="18" fill="#ffffff" stroke="#dce4de"/>
-      <rect x="500" y="210" width="196" height="10" rx="5" fill="#d9a053"/>
-      <text x="522" y="250" font-size="13" font-weight="700" letter-spacing="1" fill="#a36c17">03 · CONFIRMED INPUTS</text>
-      <text x="522" y="286" font-size="20" font-weight="700" fill="#173c38">Quota and shifts</text>
-      <text x="522" y="316" font-size="14" fill="#526c64">Separate intake ledger</text>
-      <text x="522" y="338" font-size="14" fill="#526c64">and volunteer slots,</text>
-      <text x="522" y="360" font-size="14" fill="#526c64">never inferred occupancy.</text>
-      <text x="522" y="394" font-size="12" font-weight="700" fill="#a36c17">HUMAN CONFIRMED</text>
+      <rect x="498" y="236" width="204" height="232" rx="24" fill="#FFFDF9" stroke="#E3D8C7"/>
+      <rect x="498" y="236" width="204" height="9" rx="4.5" fill="#E7B66B"/>
+      <text x="518" y="276" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#8A5A1C">03 · CONFIRMED INPUTS</text>
+      <text x="518" y="310" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="21" font-weight="500" fill="#283D34">Quota and shifts</text>
+      <text x="518" y="340" font-size="13" fill="#5E6E65">Separate intake quotas</text>
+      <text x="518" y="360" font-size="13" fill="#5E6E65">and volunteer shifts,</text>
+      <text x="518" y="380" font-size="13" fill="#5E6E65">never inferred occupancy.</text>
+      <text x="518" y="438" font-size="11" font-weight="700" letter-spacing="0.8" fill="#8A5A1C">HUMAN CONFIRMED</text>
     </g>
 
     <g filter="url(#shadow)">
-      <rect x="722" y="210" width="196" height="214" rx="18" fill="#ffffff" stroke="#dce4de"/>
-      <rect x="722" y="210" width="196" height="10" rx="5" fill="#dc733b"/>
-      <text x="744" y="250" font-size="13" font-weight="700" letter-spacing="1" fill="#b4511d">04 · PLANNING</text>
-      <text x="744" y="286" font-size="20" font-weight="700" fill="#173c38">Compare plans</text>
-      <text x="744" y="316" font-size="14" fill="#526c64">Greedy baseline versus</text>
-      <text x="744" y="338" font-size="14" fill="#526c64">constraint-aware search</text>
-      <text x="744" y="360" font-size="14" fill="#526c64">with clear reasons.</text>
-      <text x="744" y="394" font-size="12" font-weight="700" fill="#b4511d">EXPLAINABLE</text>
+      <rect x="721" y="236" width="204" height="232" rx="24" fill="#FFFDF9" stroke="#E3D8C7"/>
+      <rect x="721" y="236" width="204" height="9" rx="4.5" fill="#A84D2D"/>
+      <text x="741" y="276" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#A84D2D">04 · OPTIMIZATION</text>
+      <text x="741" y="310" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="21" font-weight="500" fill="#283D34">Compare plans</text>
+      <text x="741" y="340" font-size="13" fill="#5E6E65">Greedy baseline versus</text>
+      <text x="741" y="360" font-size="13" fill="#5E6E65">constraint-aware search</text>
+      <text x="741" y="380" font-size="13" fill="#5E6E65">with route maps.</text>
+      <text x="741" y="438" font-size="11" font-weight="700" letter-spacing="0.8" fill="#A84D2D">EXPLAINABLE</text>
     </g>
 
     <g filter="url(#shadow)">
-      <rect x="944" y="210" width="200" height="214" rx="18" fill="#ffffff" stroke="#dce4de"/>
-      <rect x="944" y="210" width="200" height="10" rx="5" fill="#18846f"/>
-      <text x="966" y="250" font-size="13" font-weight="700" letter-spacing="1" fill="#18846f">05 · COMMIT AND TRACK</text>
-      <text x="966" y="286" font-size="20" font-weight="700" fill="#173c38">Missions</text>
-      <text x="966" y="316" font-size="14" fill="#526c64">Atomic holds, role</text>
-      <text x="966" y="338" font-size="14" fill="#526c64">handoffs, audit trail</text>
-      <text x="966" y="360" font-size="14" fill="#526c64">and safe replanning.</text>
-      <text x="966" y="394" font-size="12" font-weight="700" fill="#18846f">TRANSACTIONAL</text>
+      <rect x="944" y="236" width="204" height="232" rx="24" fill="#FFFDF9" stroke="#E3D8C7"/>
+      <rect x="944" y="236" width="204" height="9" rx="4.5" fill="#283D34"/>
+      <text x="964" y="276" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#283D34">05 · COMMIT AND TRACK</text>
+      <text x="964" y="310" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="21" font-weight="500" fill="#283D34">Missions and audit</text>
+      <text x="964" y="340" font-size="13" fill="#5E6E65">Atomic holds, role</text>
+      <text x="964" y="360" font-size="13" fill="#5E6E65">handoffs, audit trail</text>
+      <text x="964" y="380" font-size="13" fill="#5E6E65">and safe replanning.</text>
+      <text x="964" y="438" font-size="11" font-weight="700" letter-spacing="0.8" fill="#283D34">TRANSACTIONAL</text>
     </g>
   </g>
 
-  <g stroke="#d9a053" stroke-width="3" marker-end="url(#arrow)" fill="none">
-    <path d="M 254 318 L 272 318"/>
-    <path d="M 476 318 L 494 318"/>
-    <path d="M 698 318 L 716 318"/>
-    <path d="M 920 318 L 938 318"/>
+  <g stroke="#A84D2D" stroke-width="2.4" marker-end="url(#arrow)" fill="none">
+    <path d="M 257 352 L 269 352"/>
+    <path d="M 480 352 L 492 352"/>
+    <path d="M 703 352 L 715 352"/>
+    <path d="M 926 352 L 938 352"/>
   </g>
 
-  <g font-family="Segoe UI, Arial, sans-serif">
-    <rect x="56" y="468" width="1088" height="96" rx="18" fill="#173c38"/>
-    <text x="84" y="507" font-size="15" font-weight="700" fill="#f8e9d4">BUILT FOR SAFE COORDINATION</text>
-    <text x="84" y="537" font-size="14" fill="#d6e2dc">Human approval required</text>
-    <text x="316" y="537" font-size="14" fill="#d6e2dc">Atomic quota and slot holds</text>
-    <text x="612" y="537" font-size="14" fill="#d6e2dc">Role-based access</text>
-    <text x="820" y="537" font-size="14" fill="#d6e2dc">Disruption-aware replanning</text>
-    <text x="56" y="594" font-size="13" fill="#5f746e">AWS · CloudFront, API Gateway, Lambda, DynamoDB, Cognito, S3 and EventBridge</text>
+  <g font-family="'DM Sans', 'Segoe UI', Arial, sans-serif">
+    <rect x="52" y="502" width="1096" height="88" rx="28" fill="#283D34"/>
+    <text x="84" y="536" font-size="12.5" font-weight="700" letter-spacing="1.5" fill="#E7B66B">BUILT FOR SAFE COORDINATION</text>
+    <text x="84" y="566" font-size="14" fill="#F5EFE5">Human approval required</text>
+    <text x="330" y="566" font-size="14" fill="#F5EFE5">Atomic quota and slot holds</text>
+    <text x="616" y="566" font-size="14" fill="#F5EFE5">Role-based access</text>
+    <text x="846" y="566" font-size="14" fill="#F5EFE5">Disruption-aware replanning</text>
+    <text x="52" y="622" font-size="12.5" fill="#5E6E65">AWS · API Gateway, Lambda, DynamoDB, Cognito, S3 and EventBridge</text>
+    <text x="1148" y="622" text-anchor="end" font-size="12.5" fill="#5E6E65">Maps · MapLibre, OpenFreeMap and OpenStreetMap</text>
   </g>
 </svg>
