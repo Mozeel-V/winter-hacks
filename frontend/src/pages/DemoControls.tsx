@@ -43,7 +43,7 @@ export function DemoControls() {
             <div className="guide-step">
               <div>
                 <h3>Compare and approve a plan</h3>
-                <p>Run Optimisation, review greedy versus constraint-aware routes, acknowledge the estimate limits and approve atomically.</p>
+                <p>Run Optimization, review greedy versus constraint-aware routes, acknowledge the estimate limits and approve atomically.</p>
               </div>
             </div>
             <div className="guide-step">

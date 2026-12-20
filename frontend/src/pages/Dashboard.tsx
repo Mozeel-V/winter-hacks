@@ -119,7 +119,7 @@ export function Dashboard() {
       icon: 'route',
       title: verified.length
         ? 'Compare options before approving tonight’s plan'
-        : 'No verified groups are waiting for optimisation',
+        : 'No verified groups are waiting for optimization',
       detail: verified.length
         ? `${verified.length} verified ${verified.length === 1 ? 'group' : 'groups'} can be compared against a greedy baseline on identical inputs.`
         : 'Verify a report first, then run the planner to compare assignment routes and unmet demand.',
