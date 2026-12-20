@@ -1,1 +1,20 @@
-{"name":"warmnet-infra","private":true,"scripts":{"build":"tsc --noEmit","synth":"cdk synth","deploy":"cdk deploy --outputs-file ../outputs.json","test":"node -r ts-node/register --test test/*.test.ts"},"dependencies":{"aws-cdk-lib":"2.190.0","constructs":"^10.4.2"},"devDependencies":{"aws-cdk":"^2.1000.0","typescript":"~5.7.3","ts-node":"^10.9.2","@types/node":"^22.0.0"}}
+{
+  "dependencies": {
+    "aws-cdk-lib": "2.190.0",
+    "constructs": "^10.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "aws-cdk": "^2.1000.0",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.7.3"
+  },
+  "name": "aashray-infra",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit",
+    "deploy": "cdk deploy --outputs-file ../outputs.json",
+    "synth": "cdk synth",
+    "test": "node -r ts-node/register --test test/*.test.ts"
+  }
+}

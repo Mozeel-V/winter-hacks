@@ -1,6 +1,7 @@
 import argparse
 from pathlib import Path
-from warmnet.ingestion.dusib import parse
+import _common  # noqa: F401
+from aashray.ingestion.dusib import parse
 
 p = argparse.ArgumentParser()
 p.add_argument("html", type=Path)

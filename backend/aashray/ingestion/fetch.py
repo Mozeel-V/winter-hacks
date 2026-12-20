@@ -29,7 +29,7 @@ def fetch(url, limit=5_000_000):
         Request(
             url,
             headers={
-                "User-Agent": "WarmNet educational prototype (manual data import)"
+                "User-Agent": "Aashray educational prototype (manual data import)"
             },
         ),
         timeout=15,

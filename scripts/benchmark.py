@@ -1,9 +1,10 @@
 import json
-from warmnet.repositories.memory import MemoryRepository
-from warmnet.repositories.snapshots import MemorySnapshots
-from warmnet.services.demo import seed
-from warmnet.services.operations import Operations
-from warmnet.optimizer.search import solve
+import _common  # noqa: F401
+from aashray.repositories.memory import MemoryRepository
+from aashray.repositories.snapshots import MemorySnapshots
+from aashray.services.demo import seed
+from aashray.services.operations import Operations
+from aashray.optimizer.search import solve
 
 r = MemoryRepository()
 s = MemorySnapshots(r)

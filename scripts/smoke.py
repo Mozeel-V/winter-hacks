@@ -8,7 +8,7 @@ p = argparse.ArgumentParser()
 p.add_argument("--local", action="store_true")
 a = p.parse_args()
 url = "http://127.0.0.1:8000/v1" if a.local else outputs()["ApiUrl"]
-token = os.environ.get("WARMNET_ACCESS_TOKEN")
+token = os.environ.get("AASHRAY_ACCESS_TOKEN")
 for path in ["/health", "/catalog/shelters?limit=1", "/weather"] + (
     ["/me", "/dashboard"] if token else []
 ):

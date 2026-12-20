@@ -5,7 +5,7 @@ python scripts/write_runtime_config.py
 (cd frontend && npm run build)
 readarray -t O < <(python - <<'PY'
 import json
-x=json.load(open('outputs.json'))['WarmNetStack']
+x=json.load(open('outputs.json'))['AashrayStack']
 for k in ('SiteBucket','DistributionId','Region'):print(x[k])
 PY
 )

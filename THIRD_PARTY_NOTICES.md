@@ -1,3 +1,0 @@
-# Third-party notices and AI disclosure
-
-This repository contains AI-assisted code generated using ChatGPT. Review, test, adapt and disclose actual tools used in the contest submission. Dependencies include React, React Router, Vite, TanStack Query, oidc-client-ts, MapLibre GL JS, AWS CDK, constructs, boto3, Beautiful Soup and pytest. Their upstream licenses apply; generate a complete license inventory after installing and locking dependencies. AWS service terms apply. DUSIB and Open-Meteo are external data sources, not project-owned assets. Do not redistribute data unless permitted. No raw official data bundled.

@@ -578,7 +578,7 @@ class Operations:
                         validUntil=iso(t + timedelta(minutes=5)),
                         expiresAt=int(t.timestamp()) + 86400,
                         createdBy=p.sub,
-                        **result
+                        **result,
                     )
                     save("PLAN#" + x["planId"], None, x)
                     return x, ops, False
@@ -654,7 +654,7 @@ class Operations:
                         missionId=mid,
                         planId=eid,
                         state="HELD",
-                        attentionReason=None
+                        attentionReason=None,
                     )
                     save("MISSION#" + mid, None, mission)
                     save(

@@ -3,12 +3,12 @@
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlsplit, parse_qs
 from _common import ROOT, write
-from warmnet.repositories.memory import MemoryRepository
-from warmnet.repositories.snapshots import MemorySnapshots
-from warmnet.services.demo import seed
-from warmnet.services.operations import Operations
-from warmnet.auth import Principal
-from warmnet.api import handle
+from aashray.repositories.memory import MemoryRepository
+from aashray.repositories.snapshots import MemorySnapshots
+from aashray.services.demo import seed
+from aashray.services.operations import Operations
+from aashray.auth import Principal
+from aashray.api import handle
 
 r = MemoryRepository()
 s = MemorySnapshots(r)

@@ -1,5 +1,4 @@
 .PHONY: test build synth deploy seed smoke
-export PYTHONPATH := backend
 test:
 	python -m pytest backend/tests -q
 build:

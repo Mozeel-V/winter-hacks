@@ -41,7 +41,7 @@ def handle(event, ops, principal=None):
             path in PUBLIC or path.startswith("/catalog/shelters/")
         ):
             if path == "/health":
-                data = {"status": "ok", "service": "WarmNet", "mode": "DEMO"}
+                data = {"status": "ok", "service": "Aashray", "mode": "DEMO"}
             elif path == "/showcase":
                 data = {
                     "message": "Sign in to run synthetic planning scenarios. No real dispatch."

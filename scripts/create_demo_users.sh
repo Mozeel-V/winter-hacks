@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-POOL=$(python -c 'import json;print(json.load(open("outputs.json"))["WarmNetStack"]["UserPoolId"])')
-REGION=$(python -c 'import json;print(json.load(open("outputs.json"))["WarmNetStack"]["Region"])')
+POOL=$(python -c 'import json;print(json.load(open("outputs.json"))["AashrayStack"]["UserPoolId"])')
+REGION=$(python -c 'import json;print(json.load(open("outputs.json"))["AashrayStack"]["Region"])')
 for GROUP in COORDINATOR VOLUNTEER OPERATOR; do
   read -rp "$GROUP email (controlled by your team): " EMAIL
   aws cognito-idp admin-create-user --region "$REGION" --user-pool-id "$POOL" --username "$EMAIL" --user-attributes "Name=email,Value=$EMAIL" Name=email_verified,Value=true --query User.Username --output text

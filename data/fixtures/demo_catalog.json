@@ -1,34 +1,34 @@
 {
-  "sourceKind": "SYNTHETIC",
-  "retrievedAt": "2026-12-19T18:18:57Z",
   "items": [
     {
-      "shelterId": "demo:s1",
-      "name": "Fictional shelter A",
       "address": "Synthetic Delhi pilot point",
       "capacity": 2,
-      "status": "ACTIVE",
-      "sourceKind": "SYNTHETIC",
       "coordinates": {
         "lat": 28.63,
         "lon": 77.22,
         "quality": "REVIEWED"
       },
-      "observations": []
+      "name": "Fictional shelter A",
+      "observations": [],
+      "shelterId": "demo:s1",
+      "sourceKind": "SYNTHETIC",
+      "status": "ACTIVE"
     },
     {
-      "shelterId": "demo:s2",
-      "name": "Fictional shelter B",
       "address": "Synthetic Delhi pilot point",
       "capacity": 2,
-      "status": "ACTIVE",
-      "sourceKind": "SYNTHETIC",
       "coordinates": {
         "lat": 28.643,
         "lon": 77.231,
         "quality": "REVIEWED"
       },
-      "observations": []
+      "name": "Fictional shelter B",
+      "observations": [],
+      "shelterId": "demo:s2",
+      "sourceKind": "SYNTHETIC",
+      "status": "ACTIVE"
     }
-  ]
+  ],
+  "retrievedAt": "2026-12-19T18:18:57Z",
+  "sourceKind": "SYNTHETIC"
 }

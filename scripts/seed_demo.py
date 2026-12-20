@@ -1,6 +1,6 @@
 import argparse
 from _common import outputs, cloud
-from warmnet.services.demo import seed
+from aashray.services.demo import seed
 
 p = argparse.ArgumentParser()
 p.add_argument("--volunteer-sub", default="demo-vol-a")

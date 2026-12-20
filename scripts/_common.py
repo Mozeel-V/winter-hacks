@@ -7,7 +7,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 
 
 def outputs(path=None):
-    return json.loads(Path(path or ROOT / "outputs.json").read_text())["WarmNetStack"]
+    return json.loads(Path(path or ROOT / "outputs.json").read_text())["AashrayStack"]
 
 
 def write(path, data):
@@ -20,8 +20,8 @@ def cloud(o):
     import boto3
 
     boto3.setup_default_session(region_name=o["Region"])
-    from warmnet.repositories.dynamo import DynamoRepository
-    from warmnet.repositories.snapshots import SnapshotRepository
+    from aashray.repositories.dynamo import DynamoRepository
+    from aashray.repositories.snapshots import SnapshotRepository
 
     r = DynamoRepository(o["OpsTable"])
     return r, SnapshotRepository(r, o["SnapshotBucket"])

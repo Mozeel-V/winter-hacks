@@ -3,7 +3,7 @@ from datetime import datetime
 from urllib.parse import urljoin, urlparse
 from bs4 import BeautifulSoup
 from ..domain.clock import now, iso, IST
-from ..errors import require
+from ..errors import AppError, require
 
 URL = "https://www.delhishelterboard.in/occupancy-report/"
 
@@ -37,9 +37,15 @@ def parse(html, fetched=None):
                 if ds:
                     table = t
                     headers = idx
-                    dates = [
-                        datetime.strptime(d, "%d/%m/%Y").date().isoformat() for d in ds
-                    ]
+                    try:
+                        dates = [
+                            datetime.strptime(d, "%d/%m/%Y").date().isoformat()
+                            for d in ds
+                        ]
+                    except ValueError as exc:
+                        raise AppError(
+                            "SCHEMA_DRIFT", "Invalid report date", 503
+                        ) from exc
                     break
         if table is not None:
             break
@@ -74,7 +80,7 @@ def parse(html, fetched=None):
             skipped += 1
             continue
         serial, code = text(cells[0]), text(cells[1])
-        if not serial.isdigit() or not re.fullmatch(r"\d+[A-Za-z-]*", code):
+        if not serial.isdigit() or not re.fullmatch(r"\d+[A-Za-z0-9-]*", code):
             skipped += 1
             continue
         loc = cells[2]
@@ -148,14 +154,16 @@ def parse(html, fetched=None):
     )
     updated = None
     if update:
-        try:
-            updated = iso(
-                datetime.strptime(
-                    " ".join(update.groups()), "%a, %d %b, %Y %I:%M:%S %p"
-                ).replace(tzinfo=IST)
-            )
-        except ValueError:
-            pass
+        stamp = " ".join(update.groups())
+        for fmt in (
+            "%A, %d %B, %Y %I:%M:%S %p",
+            "%a, %d %b, %Y %I:%M:%S %p",
+        ):
+            try:
+                updated = iso(datetime.strptime(stamp, fmt).replace(tzinfo=IST))
+                break
+            except ValueError:
+                continue
     return {
         "sourceKind": "OFFICIAL_REPORT",
         "sourceUrl": URL,

@@ -3,7 +3,7 @@ import os
 from _common import ROOT, outputs, write
 
 p = argparse.ArgumentParser()
-p.add_argument("--map-style-url", default=os.getenv("WARMNET_MAP_STYLE_URL"))
+p.add_argument("--map-style-url", default=os.getenv("AASHRAY_MAP_STYLE_URL"))
 a = p.parse_args()
 o = outputs()
 cfg = dict(

@@ -3,33 +3,33 @@
   "groups": [
     {
       "id": "A",
-      "partySize": 2,
       "needTags": [
         "GENERAL"
-      ]
+      ],
+      "partySize": 2
     },
     {
       "id": "B",
-      "partySize": 2,
       "needTags": [
         "STEP_FREE"
-      ]
+      ],
+      "partySize": 2
     }
   ],
   "shelters": [
     {
-      "id": "demo:s1",
-      "quota": 2,
+      "allowsGeneral": true,
       "eligibleNeedTags": [
         "STEP_FREE"
       ],
-      "allowsGeneral": true
+      "id": "demo:s1",
+      "quota": 2
     },
     {
-      "id": "demo:s2",
-      "quota": 2,
+      "allowsGeneral": true,
       "eligibleNeedTags": [],
-      "allowsGeneral": true
+      "id": "demo:s2",
+      "quota": 2
     }
   ],
   "sourceKind": "SYNTHETIC"

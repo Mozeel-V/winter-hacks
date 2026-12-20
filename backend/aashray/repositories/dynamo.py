@@ -9,7 +9,7 @@ S = TypeSerializer()
 D = TypeDeserializer()
 
 
-def dec(v):
+def dec(v) -> object:
     if isinstance(v, float):
         return Decimal(str(v))
     if isinstance(v, dict):
@@ -19,7 +19,7 @@ def dec(v):
     return v
 
 
-def plain(v):
+def plain(v) -> object:
     if isinstance(v, Decimal):
         return int(v) if v == int(v) else float(v)
     if isinstance(v, dict):
@@ -95,7 +95,7 @@ class DynamoRepository:
         try:
             self.client.transact_write_items(
                 TransactItems=tx,
-                **({"ClientRequestToken": client_token} if client_token else {})
+                **({"ClientRequestToken": client_token} if client_token else {}),
             )
         except ClientError as e:
             if e.response["Error"]["Code"] in {

@@ -2,7 +2,7 @@ import argparse
 import json
 from pathlib import Path
 from _common import outputs, cloud
-from warmnet.ingestion.enrichment import merge
+from aashray.ingestion.enrichment import merge
 
 p = argparse.ArgumentParser()
 p.add_argument("source", choices=["CATALOG", "WEATHER"])

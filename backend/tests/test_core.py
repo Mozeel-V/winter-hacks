@@ -1,13 +1,13 @@
 import pytest
 from datetime import datetime, timezone
-from warmnet.repositories.memory import MemoryRepository
-from warmnet.repositories.snapshots import MemorySnapshots
-from warmnet.services.demo import seed
-from warmnet.services.operations import Operations
-from warmnet.auth import Principal
-from warmnet.errors import AppError
-from warmnet.api import handle
-from warmnet.ingestion.dusib import parse
+from aashray.repositories.memory import MemoryRepository
+from aashray.repositories.snapshots import MemorySnapshots
+from aashray.services.demo import seed
+from aashray.services.operations import Operations
+from aashray.auth import Principal
+from aashray.errors import AppError
+from aashray.api import handle
+from aashray.ingestion.dusib import parse
 from uuid import uuid4
 
 
@@ -215,7 +215,7 @@ def test_idempotency_mismatch(workspace):
 
 
 def test_weather_timezone():
-    from warmnet.ingestion.weather import parse as parse_weather, FIELDS
+    from aashray.ingestion.weather import parse as parse_weather, FIELDS
 
     raw = {
         "timezone": "Asia/Kolkata",

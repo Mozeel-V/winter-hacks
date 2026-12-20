@@ -1,8 +1,8 @@
 import argparse
 from pathlib import Path
 from _common import ROOT, write
-from warmnet.ingestion.fetch import fetch
-from warmnet.ingestion.dusib import parse, URL
+from aashray.ingestion.fetch import fetch
+from aashray.ingestion.dusib import parse, URL
 
 p = argparse.ArgumentParser()
 p.add_argument("--confirm-permission", action="store_true")
