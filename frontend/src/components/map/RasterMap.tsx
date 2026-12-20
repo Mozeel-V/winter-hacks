@@ -17,6 +17,7 @@ const colors: Record<string, string> = {
 const TILE_SIZE = 256;
 const MIN_ZOOM = 3;
 const MAX_ZOOM = 16;
+const FOCUS_ZOOM = 13;
 const DEFAULT_VIEW = {lat: 28.63, lon: 77.22, zoom: 10};
 
 function clampLat(lat: number) {
@@ -75,6 +76,10 @@ export function RasterMap({
 }) {
   const container = useRef<HTMLDivElement>(null);
   const fitted = useRef(false);
+  const initialFocus = selectedName ? pins.find(pin => pin.name === selectedName) : undefined;
+  const focused = useRef<string | null>(
+    initialFocus ? `${initialFocus.lat},${initialFocus.lon}` : null,
+  );
   const drag = useRef<{
     pointerId: number;
     startX: number;
@@ -83,7 +88,11 @@ export function RasterMap({
     centerY: number;
   } | null>(null);
   const [size, setSize] = useState({width: 0, height: 0});
-  const [view, setView] = useState(DEFAULT_VIEW);
+  const [view, setView] = useState(() =>
+    initialFocus
+      ? {lat: initialFocus.lat, lon: initialFocus.lon, zoom: FOCUS_ZOOM}
+      : DEFAULT_VIEW,
+  );
 
   useEffect(() => {
     const node = container.current;
@@ -98,11 +107,29 @@ export function RasterMap({
     return () => observer.disconnect();
   }, []);
 
+  const focusPin = selectedName ? pins.find(pin => pin.name === selectedName) : undefined;
+  const focusLat = focusPin?.lat;
+  const focusLon = focusPin?.lon;
+
   useEffect(() => {
+    if (focusLat !== undefined && focusLon !== undefined) {
+      const key = `${focusLat},${focusLon}`;
+      if (focused.current !== key) {
+        focused.current = key;
+        setView(current => ({
+          ...current,
+          lat: focusLat,
+          lon: focusLon,
+          zoom: Math.max(current.zoom, FOCUS_ZOOM),
+        }));
+      }
+      fitted.current = true;
+      return;
+    }
     if (fitted.current || !pins.length || !size.width || !size.height) return;
     fitted.current = true;
     setView(fitView(pins, size.width, size.height));
-  }, [pins, size]);
+  }, [focusLat, focusLon, pins, size]);
 
   const layout = useMemo(() => {
     if (!size.width || !size.height) {

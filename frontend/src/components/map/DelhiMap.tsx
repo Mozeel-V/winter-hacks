@@ -20,6 +20,7 @@ const colors: Record<string, string> = {
 };
 
 const kindOrder = ['Shelter', 'Request', 'Volunteer'];
+const FOCUS_ZOOM = 13;
 
 function pinKey(pin: Pin) {
   return pin.id || `${pin.kind}:${pin.name}`;
@@ -70,16 +71,26 @@ export function DelhiMap({
     () => pins.filter(pin => layers.includes(pin.kind)),
     [pins, layers],
   );
+  const focusPin = useMemo(() => {
+    if (!selectedName) return null;
+    const pin = visible.find(item => item.name === selectedName);
+    return pin ? {lat: pin.lat, lon: pin.lon} : null;
+  }, [visible, selectedName]);
+  const focusLat = focusPin?.lat;
+  const focusLon = focusPin?.lon;
+  const focusRef = useRef<{lat: number; lon: number} | null>(focusPin);
+  focusRef.current = focusPin;
 
   useEffect(() => {
     if (!style || !webgl || vectorFailed || !mapEl.current) return;
     let map: maplibregl.Map | null = null;
     try {
+      const initialFocus = focusRef.current;
       map = new maplibregl.Map({
         container: mapEl.current,
         style,
-        center: [77.22, 28.63],
-        zoom: 10.6,
+        center: initialFocus ? [initialFocus.lon, initialFocus.lat] : [77.22, 28.63],
+        zoom: initialFocus ? FOCUS_ZOOM : 10.6,
         attributionControl: false,
       });
       map.on('error', () => setVectorFailed(true));
@@ -128,6 +139,12 @@ export function DelhiMap({
         .addTo(map);
     });
   }, [style, webgl, vectorMap, visible, selectedName]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !vectorMap || focusLat === undefined || focusLon === undefined) return;
+    map.jumpTo({center: [focusLon, focusLat], zoom: Math.max(map.getZoom(), FOCUS_ZOOM)});
+  }, [focusLat, focusLon, vectorMap]);
 
   const bounds = useMemo(() => {
     if (!visible.length) return {lat: 28.63, lon: 77.22, latSpan: 0.06, lonSpan: 0.08};
@@ -289,7 +306,7 @@ export function DelhiMap({
           </svg>
         )}
         <span className="map-caption">
-          {visible.length} visible {visible.length === 1 ? 'place' : 'places'} ·{' '}
+          {visible.length} mapped {visible.length === 1 ? 'place' : 'places'} ·{' '}
           {hasBasemap ? 'street basemap' : 'coordinate view'}
         </span>
       </div>
