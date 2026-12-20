@@ -39,12 +39,12 @@ export function Dashboard() {
   const availableShifts = slots.filter(slot => slot.state === 'AVAILABLE');
   const activeMissions = missions.filter(mission => !['ARRIVED', 'CANCELLED'].includes(mission.state));
   const attentionMissions = activeMissions.filter(mission => mission.attentionReason);
-  const reviewedShelters = ((catalog.data?.items || []) as Shelter[]).filter(
-    shelter => shelter.status === 'ACTIVE' && shelter.coordinates?.quality === 'REVIEWED',
+  const mappedShelters = ((catalog.data?.items || []) as Shelter[]).filter(
+    shelter => shelter.sourceKind === 'OFFICIAL_REPORT' && shelter.coordinates,
   );
   const pins = [
     ...((catalog.data?.items || []) as Shelter[]).flatMap(shelter =>
-      shelter.coordinates
+      shelter.sourceKind === 'OFFICIAL_REPORT' && shelter.coordinates
         ? [
             {
               ...shelter.coordinates,
@@ -142,8 +142,8 @@ export function Dashboard() {
         </div>
         <div className="brief-hero-meta">
           <div className="brief-date">
-            {reviewedShelters.length} reviewed {reviewedShelters.length === 1 ? 'shelter' : 'shelters'} ready for
-            confirmed intake
+            {mappedShelters.length} official {mappedShelters.length === 1 ? 'shelter' : 'shelters'} mapped across
+            Delhi
           </div>
           <div className="brief-meta-line">Workspace epoch {String(data?.epoch ?? '—')}</div>
           <div className="actions">

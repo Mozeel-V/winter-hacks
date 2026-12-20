@@ -1565,13 +1565,6 @@ label.check input,
   background: var(--white);
 }
 
-.listing-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 0.8rem;
-}
-
 .listing-card h3 {
   font-size: 1.15rem;
   line-height: 1.2;
@@ -1699,6 +1692,13 @@ label.check input,
   position: relative;
   min-height: 280px;
   background: var(--paper-deep);
+}
+
+.map-advisory-note {
+  margin: 0.65rem 0.2rem 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.45;
 }
 
 .map-wrap .maplibregl-map {

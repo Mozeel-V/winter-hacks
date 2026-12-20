@@ -23,13 +23,13 @@ export function OperationsCentre() {
 
   const pins = useMemo<Pin[]>(() => {
     const shelterPins = ((catalog.data?.items || []) as Shelter[])
-      .filter(shelter => shelter.coordinates)
+      .filter(shelter => shelter.sourceKind === 'OFFICIAL_REPORT' && shelter.coordinates)
       .map(shelter => ({
         ...(shelter.coordinates as {lat: number; lon: number}),
         id: shelter.shelterId,
         name: shelter.name,
         kind: 'Shelter',
-        detail: `${shelter.sourceKind === 'OFFICIAL_REPORT' ? 'Official report' : 'Synthetic pilot shelter'} · ${shelter.status}`,
+        detail: `Official shelter · ${shelter.status}`,
         status: shelter.status,
       }));
     const requestPins = requests.map(request => ({

@@ -1,8 +1,11 @@
 import type {Shelter} from '../../api/contracts';
 import {formatDate} from '../../lib/time';
-import {SourceBadge} from '../ui/SourceBadge';
-import {StatusBadge} from '../ui/StatusBadge';
 import {Icon} from '../ui/Icon';
+
+function distinctAddress(name: string, address?: string) {
+  const normalize = (value?: string) => (value || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  return address && normalize(address) !== normalize(name) ? address : null;
+}
 
 export function ShelterCard({
   s,
@@ -22,18 +25,13 @@ export function ShelterCard({
       : null;
   const advisory =
     capacity !== null && occupancy !== null ? Math.max(0, capacity - occupancy) : null;
+  const title = s.nsCode ? `NS ${s.nsCode}` : s.name;
+  const address = distinctAddress(title, s.address || s.name);
 
   return (
     <article className={`listing-card ${selected ? 'selected' : ''}`}>
-      <div className="listing-top">
-        <div>
-          <SourceBadge kind={s.sourceKind} />
-        </div>
-        <StatusBadge value={s.status} />
-      </div>
-
-      <h3>{s.name}</h3>
-      <address>{s.address}</address>
+      <h3>{title}</h3>
+      {address && <address>{address}</address>}
 
       <div className="listing-facts">
         <span>
@@ -44,33 +42,27 @@ export function ShelterCard({
           {s.latestNightDate ? ` · ${formatDate(s.latestNightDate)}` : ''}
         </span>
         {s.type && <span>{s.type}</span>}
-        {s.nsCode && <span>NS {s.nsCode}</span>}
       </div>
 
       <div className="listing-advisory">
         {occupancyPct !== null ? (
-          <>
-            <div
-              className="advisory-track"
-              role="img"
-              aria-label={`Historical occupancy ${occupancy}; advisory remaining ${advisory}`}
-            >
-              <div className="advisory-fill" style={{width: `${occupancyPct}%`}} />
-            </div>
-            <small>Historical occupancy is advisory only.</small>
-          </>
+          <div
+            className="advisory-track"
+            role="img"
+            aria-label={`Historical occupancy ${occupancy}; advisory remaining ${advisory}`}
+          >
+            <div className="advisory-fill" style={{width: `${occupancyPct}%`}} />
+          </div>
         ) : (
           <small>Occupancy is unknown or missing in the published report.</small>
         )}
       </div>
 
       <div className="listing-foot">
-        {s.detailUrl ? (
+        {s.detailUrl && (
           <a className="listing-link" href={s.detailUrl} target="_blank" rel="noreferrer">
             Official shelter details
           </a>
-        ) : (
-          <span className="listing-link">Synthetic pilot record</span>
         )}
         {onSelect && (
           <button type="button" className="btn btn-small btn-secondary" onClick={onSelect}>

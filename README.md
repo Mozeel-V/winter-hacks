@@ -21,9 +21,9 @@ and human-approved mission dispatch.
 
 - Browse a searchable shelter directory with provenance, freshness, reported
   capacity and historical occupancy.
-- Explore mapped official DUSIB shelter locations alongside synthetic pilot
-  points on a live OpenStreetMap-based map with a non-WebGL raster fallback
-  and an accessible coordinate fallback if map tiles fail to load.
+- Explore mapped official DUSIB shelter locations on a live
+  OpenStreetMap-based map with a non-WebGL raster fallback and an accessible
+  coordinate fallback if map tiles fail to load.
 - Inspect hourly apparent and actual temperature, cold exposure estimates and
   stale or unknown forecast states.
 - Keep historical public reports clearly separate from confirmed operational
