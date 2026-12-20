@@ -21,8 +21,9 @@ and human-approved mission dispatch.
 
 - Browse a searchable shelter directory with provenance, freshness, reported
   capacity and historical occupancy.
-- View a map with an accessible coordinate fallback when a map key is not
-  configured.
+- Explore mapped official DUSIB shelter locations alongside synthetic pilot
+  points on a live OpenStreetMap-based map with a non-WebGL raster fallback
+  and an accessible coordinate fallback if map tiles fail to load.
 - Inspect hourly apparent and actual temperature, cold exposure estimates and
   stale or unknown forecast states.
 - Keep historical public reports clearly separate from confirmed operational
@@ -71,7 +72,8 @@ and human-approved mission dispatch.
 - **Cognito** provides hosted login, PKCE authorization code flow and role
   groups.
 - **EventBridge** schedules weather and shelter ingestion when enabled.
-- **Amazon Location** can provide an optional restricted browser map style.
+- **MapLibre and OpenFreeMap** render OpenStreetMap-based basemap tiles with
+  on-map attribution.
 
 ## Safety and data
 
@@ -84,9 +86,12 @@ Aashray is designed around three separate layers of truth:
 3. Reservation ledgers showing held and arrived people.
 
 All operational requests, volunteer identities, shelter quotas and missions in
-the hosted demo are fictional. DUSIB occupancy reports and Open-Meteo forecasts
-are external sources with their own terms. Travel and cold-load values are
-clearly labelled planning proxies, not navigation or clinical guidance.
+the hosted demo are fictional. DUSIB occupancy reports, DUSIB detail-page map
+points and Open-Meteo forecasts are external sources with their own terms.
+Shelter coordinates from DUSIB detail pages are marked approximate, and
+official listings without a published map point use approximate OpenStreetMap
+geocoding for discovery only, not navigation. Travel and cold-load values are
+clearly labelled planning proxies, not clinical guidance.
 
 ## Third-party notices and AI disclosure
 
@@ -95,7 +100,8 @@ and disclose actual tools used in the contest submission. Dependencies include
 React, React Router, Vite, TanStack Query, oidc-client-ts, MapLibre GL JS, AWS
 CDK, constructs, boto3, Beautiful Soup and pytest. Their upstream licenses
 apply. Generate a complete license inventory after installing and locking
-dependencies. AWS service terms apply. DUSIB and Open-Meteo are external data
+dependencies. AWS service terms apply. DUSIB, Open-Meteo, OpenFreeMap,
+OpenMapTiles, OpenStreetMap, Photon and Nominatim are external data and map
 sources, not project-owned assets. Do not redistribute data unless permitted.
 No raw official data is bundled.
 

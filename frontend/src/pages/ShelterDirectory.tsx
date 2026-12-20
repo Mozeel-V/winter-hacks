@@ -144,7 +144,7 @@ export function ShelterDirectory() {
                 if (pin.id) setSelectedId(pin.id);
               }}
               title="Shelter map"
-              subtitle="Illustrative coordinate view of mapped shelters"
+              subtitle="Mapped shelter locations across Delhi"
               showList
             />
             {selected && (
